@@ -89,9 +89,6 @@
         <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-6 sm:py-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
-                    <div class="font-mono text-[11px] tracking-[0.2em] text-ink-muted uppercase mb-2">
-                        Technical Extraction Manual · Issue No. 04
-                    </div>
                     <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-none">
                         咖啡沖煮全指南
                         <span class="font-display italic font-medium text-2xl sm:text-4xl text-ink-muted ml-2 sm:ml-3">Brew Manual</span>
@@ -112,19 +109,22 @@
             <!-- 分類文字底線切換 -->
             <div id="filterNav" class="flex items-center gap-5 sm:gap-7 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
                 <button data-cat="all" class="filter-tab active shrink-0 text-xs sm:text-sm font-medium tracking-wider pb-1 border-b-2 border-terracotta text-ink transition">
-                    全部 <span class="font-mono text-[11px] text-ink-muted ml-0.5">09</span>
+                    全部
                 </button>
                 <button data-cat="濾泡式" class="filter-tab shrink-0 text-xs sm:text-sm font-medium tracking-wider pb-1 border-b-2 border-transparent text-ink-muted hover:text-ink transition">
-                    濾泡式 <span class="font-mono text-[11px] ml-0.5">02</span>
+                    濾泡式
                 </button>
                 <button data-cat="浸泡式" class="filter-tab shrink-0 text-xs sm:text-sm font-medium tracking-wider pb-1 border-b-2 border-transparent text-ink-muted hover:text-ink transition">
-                    浸泡式 <span class="font-mono text-[11px] ml-0.5">03</span>
+                    浸泡式
                 </button>
                 <button data-cat="加壓萃取" class="filter-tab shrink-0 text-xs sm:text-sm font-medium tracking-wider pb-1 border-b-2 border-transparent text-ink-muted hover:text-ink transition">
-                    加壓萃取 <span class="font-mono text-[11px] ml-0.5">03</span>
+                    加壓萃取
                 </button>
                 <button data-cat="冷萃" class="filter-tab shrink-0 text-xs sm:text-sm font-medium tracking-wider pb-1 border-b-2 border-transparent text-ink-muted hover:text-ink transition">
-                    冷萃 <span class="font-mono text-[11px] ml-0.5">01</span>
+                    冷萃
+                </button>
+                <button data-cat="咖啡豆" class="filter-tab shrink-0 text-xs sm:text-sm font-medium tracking-wider pb-1 border-b-2 border-transparent text-ink-muted hover:text-ink transition">
+                    咖啡豆
                 </button>
             </div>
 
@@ -143,27 +143,152 @@
 
     <main class="flex-1 max-w-[1360px] w-full mx-auto px-5 sm:px-8 lg:px-12">
 
-        <!-- 3. 研磨度游標卡尺刻度表 -->
-        <section class="py-8 sm:py-10 border-b border-rule">
-            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
-                <div class="flex items-baseline gap-3">
-                    <span class="font-mono text-xs text-terracotta tracking-widest">FIG. 00</span>
-                    <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink">研磨度刻度對照尺</h2>
-                    <span class="font-display italic text-sm text-ink-muted">Grind Size Calibration</span>
+        <!-- 3. 咖啡豆專屬技術手冊分頁 (預設隱藏，點擊「咖啡豆」分頁時顯示) -->
+        <section id="beansSection" class="hidden py-8 sm:py-12 space-y-12">
+            <!-- 3-1 研磨度游標卡尺刻度表 -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+                    <div class="flex items-baseline gap-3">
+                        <span class="font-mono text-xs text-terracotta tracking-widest">FIG. 01</span>
+                        <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink">研磨度刻度對照尺</h2>
+                        <span class="font-display italic text-sm text-ink-muted">Grind Size Calibration</span>
+                    </div>
+                    <p class="font-mono text-[11px] text-ink-muted">0.2 mm (Extra Fine) — 1.2 mm (Coarse)</p>
                 </div>
-                <p class="font-mono text-[11px] text-ink-muted">0.2 mm (Extra Fine) — 1.2 mm (Coarse)</p>
+
+                <!-- 游標卡尺視覺軸 -->
+                <div class="border-t border-b border-ink bg-paper-alt/40">
+                    <div id="grindScaleGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-rule">
+                        <!-- JS 動態生成 6 段單線點陣顆粒 -->
+                    </div>
+                </div>
             </div>
 
-            <!-- 游標卡尺視覺軸 -->
-            <div class="border-t border-b border-ink bg-paper-alt/40">
-                <div id="grindScaleGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-rule">
-                    <!-- JS 動態生成 6 段單線點陣顆粒 -->
+            <!-- 3-2 烘焙度對照表 -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+                    <div class="flex items-baseline gap-3">
+                        <span class="font-mono text-xs text-terracotta tracking-widest">FIG. 02</span>
+                        <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink">烘焙度與風味光譜</h2>
+                        <span class="font-display italic text-sm text-ink-muted">Roast Spectrum &amp; Agtron</span>
+                    </div>
+                    <p class="font-mono text-[11px] text-ink-muted">AGTRON #95 (LIGHT) — #35 (DARK)</p>
+                </div>
+
+                <div class="border-t border-b border-ink overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[640px]">
+                        <thead>
+                            <tr class="border-b border-rule font-mono text-[11px] text-ink-muted uppercase bg-paper-alt/40">
+                                <th class="py-3 px-4 font-medium">色階</th>
+                                <th class="py-3 px-4 font-medium">烘焙度</th>
+                                <th class="py-3 px-4 font-medium">Agtron 參考</th>
+                                <th class="py-3 px-4 font-medium">主要風味調性</th>
+                                <th class="py-3 px-4 font-medium">建議水溫</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-rule text-sm">
+                            <tr>
+                                <td class="py-3.5 px-4"><span class="inline-block w-6 h-6 border border-ink" style="background-color:#A67B5B;"></span></td>
+                                <td class="py-3.5 px-4 font-serif font-bold text-ink">淺焙 Light</td>
+                                <td class="py-3.5 px-4 font-mono text-xs text-ink-muted">#80–95</td>
+                                <td class="py-3.5 px-4 text-ink">花香、柑橘、莓果、明亮果酸</td>
+                                <td class="py-3.5 px-4 font-mono text-xs text-terracotta">91–93°C</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-4"><span class="inline-block w-6 h-6 border border-ink" style="background-color:#8B5E3C;"></span></td>
+                                <td class="py-3.5 px-4 font-serif font-bold text-ink">中淺焙 Medium-Light</td>
+                                <td class="py-3.5 px-4 font-mono text-xs text-ink-muted">#68–79</td>
+                                <td class="py-3.5 px-4 text-ink">核果、蜂蜜、柔和果酸、茶感尾韻</td>
+                                <td class="py-3.5 px-4 font-mono text-xs text-terracotta">89–92°C</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-4"><span class="inline-block w-6 h-6 border border-ink" style="background-color:#6F4528;"></span></td>
+                                <td class="py-3.5 px-4 font-serif font-bold text-ink">中焙 Medium</td>
+                                <td class="py-3.5 px-4 font-mono text-xs text-ink-muted">#55–67</td>
+                                <td class="py-3.5 px-4 text-ink">焦糖、堅果、奶香、酸甜平衡</td>
+                                <td class="py-3.5 px-4 font-mono text-xs text-terracotta">88–90°C</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-4"><span class="inline-block w-6 h-6 border border-ink" style="background-color:#4A2C1A;"></span></td>
+                                <td class="py-3.5 px-4 font-serif font-bold text-ink">中深焙 Medium-Dark</td>
+                                <td class="py-3.5 px-4 font-mono text-xs text-ink-muted">#45–54</td>
+                                <td class="py-3.5 px-4 text-ink">黑巧克力、烘焙堅果、厚實甜感</td>
+                                <td class="py-3.5 px-4 font-mono text-xs text-terracotta">85–88°C</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-4"><span class="inline-block w-6 h-6 border border-ink" style="background-color:#2D1B12;"></span></td>
+                                <td class="py-3.5 px-4 font-serif font-bold text-ink">深焙 Dark</td>
+                                <td class="py-3.5 px-4 font-mono text-xs text-ink-muted">#35–44</td>
+                                <td class="py-3.5 px-4 text-ink">煙燻、可可苦甜、木質、奶油油脂感</td>
+                                <td class="py-3.5 px-4 font-mono text-xs text-terracotta">82–86°C</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3-3 新鮮度保存與粉水比速查 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 養豆期與保存指南 -->
+                <div class="border border-ink p-6 bg-paper-alt/30">
+                    <div class="flex items-baseline gap-2.5 pb-3 border-b border-ink mb-4">
+                        <span class="font-mono text-xs text-terracotta tracking-widest">FIG. 03</span>
+                        <h3 class="font-serif text-lg font-bold text-ink">養豆期與保存原則</h3>
+                    </div>
+                    <dl class="divide-y divide-rule text-sm">
+                        <div class="py-3">
+                            <dt class="font-mono text-xs text-terracotta uppercase mb-1">DEGASSING · 養豆期</dt>
+                            <dd class="text-ink leading-relaxed">淺焙建議烘焙後靜置 <span class="font-mono font-medium">7–14 天</span>；中深焙則為 <span class="font-mono font-medium">3–7 天</span>，讓過量二氧化碳適度釋放，避免萃取時產生雜味。</dd>
+                        </div>
+                        <div class="py-3">
+                            <dt class="font-mono text-xs text-terracotta uppercase mb-1">PEAK WINDOW · 最佳賞味期</dt>
+                            <dd class="text-ink leading-relaxed">開封後建議於 <span class="font-mono font-medium">30–45 天內</span>飲用完畢。磨成粉後香氣流失極快，建議沖煮前再進行現磨。</dd>
+                        </div>
+                        <div class="py-3">
+                            <dt class="font-mono text-xs text-terracotta uppercase mb-1">STORAGE · 避光密封保存</dt>
+                            <dd class="text-ink leading-relaxed">使用單向排氣閥鋁箔袋或密封罐，置於<span class="font-medium">陰涼、乾燥、避光</span>的常溫櫃體中，切勿冷藏以免受潮吸附異味。</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- 粉水比速查表 -->
+                <div class="border border-ink p-6 bg-paper">
+                    <div class="flex items-baseline gap-2.5 pb-3 border-b border-ink mb-4">
+                        <span class="font-mono text-xs text-terracotta tracking-widest">FIG. 04</span>
+                        <h3 class="font-serif text-lg font-bold text-ink">常見粉水比速查</h3>
+                    </div>
+                    <dl class="divide-y divide-rule text-sm">
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-ink">義式咖啡機 Espresso</dt>
+                            <dd class="font-mono font-medium text-ink">1 : 2</dd>
+                        </div>
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-ink">摩卡壺 Moka Pot</dt>
+                            <dd class="font-mono font-medium text-ink">1 : 8</dd>
+                        </div>
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-ink">冰滴 / 冷萃 Cold Brew</dt>
+                            <dd class="font-mono font-medium text-ink">1 : 10</dd>
+                        </div>
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-ink">愛樂壓 AeroPress</dt>
+                            <dd class="font-mono font-medium text-ink">1 : 14</dd>
+                        </div>
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-ink">手沖・濾掛・法壓・聰明濾杯</dt>
+                            <dd class="font-mono font-medium text-ink">1 : 15</dd>
+                        </div>
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-ink">浸泡式咖啡包 Steeping Bag</dt>
+                            <dd class="font-mono font-medium text-ink">1 : 16</dd>
+                        </div>
+                    </dl>
                 </div>
             </div>
         </section>
 
         <!-- 4. 雜誌目錄式格線 (Editorial Index Grid) -->
-        <section class="py-8 sm:py-12">
+        <section id="brewIndexSection" class="py-8 sm:py-12">
             <div class="flex items-baseline justify-between mb-6">
                 <div class="flex items-baseline gap-3">
                     <span class="font-mono text-xs text-terracotta tracking-widest">INDEX</span>
@@ -797,6 +922,8 @@
         const indexGrid = document.getElementById('indexGrid');
         const emptyNotice = document.getElementById('emptyNotice');
         const countDisplay = document.getElementById('countDisplay');
+        const beansSection = document.getElementById('beansSection');
+        const brewIndexSection = document.getElementById('brewIndexSection');
         const searchInput = document.getElementById('searchInput');
         const filterTabs = document.querySelectorAll('.filter-tab');
 
@@ -840,6 +967,14 @@
         }
 
         function renderIndexGrid() {
+            if (currentCat === '咖啡豆') {
+                beansSection.classList.remove('hidden');
+                brewIndexSection.classList.add('hidden');
+                return;
+            }
+            beansSection.classList.add('hidden');
+            brewIndexSection.classList.remove('hidden');
+
             const list = brewList.filter(m => {
                 const matchCat = currentCat === 'all' || m.cat === currentCat;
                 const q = query.trim().toLowerCase();
@@ -1030,6 +1165,18 @@
         function bindEvents() {
             searchInput.addEventListener('input', (e) => {
                 query = e.target.value;
+                if (currentCat === '咖啡豆') {
+                    filterTabs.forEach(t => {
+                        t.classList.remove('border-terracotta', 'text-ink');
+                        t.classList.add('border-transparent', 'text-ink-muted');
+                    });
+                    const allTab = document.querySelector('.filter-tab[data-cat="all"]');
+                    if (allTab) {
+                        allTab.classList.remove('border-transparent', 'text-ink-muted');
+                        allTab.classList.add('border-terracotta', 'text-ink');
+                    }
+                    currentCat = 'all';
+                }
                 renderIndexGrid();
             });
 
