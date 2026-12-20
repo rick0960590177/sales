@@ -1,724 +1,1071 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="dark">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AuraSound AI - Web Audio Synth Studio</title>
-    <!-- Tailwind CSS CDN -->
+    <title>咖啡沖煮全指南 | BREW MANUAL — 印刷技術手冊</title>
+    <!-- 引入 Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入雜誌襯線與等寬字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        darkBg: '#09090b',
-                        cardBg: '#121216',
-                        cardHover: '#1a1a24',
-                        primary: '#8b5cf6',
-                        primaryHover: '#7c3aed',
-                        accent: '#ec4899',
+                        paper: '#F4F1EA',
+                        'paper-alt': '#EDE8DE',
+                        ink: '#1C1917',
+                        'ink-muted': '#6A625A',
+                        rule: '#D5CEC2',
+                        terracotta: '#8C4A2F',
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'Georgia', 'serif'],
+                        sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'monospace'],
                     }
                 }
             }
         }
     </script>
     <style>
+        /* 極簡紙感微調與捲軸 */
+        body {
+            background-color: #F4F1EA;
+            color: #1C1917;
+            font-feature-settings: "tnum" on, "lnum" on;
+        }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #09090b; }
-        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.4; filter: blur(40px); }
-            50% { opacity: 0.8; filter: blur(60px); }
+        ::-webkit-scrollbar-track { background: #F4F1EA; }
+        ::-webkit-scrollbar-thumb { background: #C2B9AA; }
+        ::-webkit-scrollbar-thumb:hover { background: #8C4A2F; }
+
+        /* 雜誌索引網格 hover 細微反饋 */
+        .index-cell {
+            transition: background-color 0.2s ease;
         }
-        .glow-effect { animation: pulseGlow 6s infinite ease-in-out; }
-        @keyframes waveAnimation {
-            0% { height: 6px; }
-            50% { height: 28px; }
-            100% { height: 6px; }
+        .index-cell:hover {
+            background-color: #EDE8DE;
         }
-        .waveform-bar { animation: waveAnimation 1.2s infinite ease-in-out; }
-        @keyframes fadeInScale {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
+        .index-cell:hover .cell-arrow {
+            transform: translateX(4px);
+            color: #8C4A2F;
         }
-        .modal-animation { animation: fadeInScale 0.25s ease-out forwards; }
+        .cell-arrow {
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        /* 抽屜平滑滑入動畫 */
+        @keyframes drawerSlide {
+            from { transform: translateX(100%); opacity: 0.6; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .drawer-enter {
+            animation: drawerSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* 印刷細底線輸入框 */
+        .editorial-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #1C1917;
+            border-radius: 0;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .editorial-input:focus {
+            border-bottom-color: #8C4A2F;
+        }
     </style>
 </head>
-<body class="bg-darkBg text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-purple-500 selection:text-white">
+<body class="bg-paper text-ink font-sans antialiased selection:bg-terracotta selection:text-paper min-h-screen flex flex-col">
 
-    <div class="fixed top-0 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full pointer-events-none glow-effect z-0"></div>
-    <div class="fixed bottom-1/3 right-10 w-96 h-96 bg-pink-600/15 rounded-full pointer-events-none glow-effect z-0"></div>
-
-    <header class="sticky top-0 z-40 bg-darkBg/80 backdrop-blur-md border-b border-zinc-800/80 px-4 lg:px-8 h-16 flex items-center justify-between">
-        <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
-                <i class="fa-solid fa-wand-magic-sparkles text-white text-lg"></i>
-            </div>
-            <span class="text-xl font-bold bg-gradient-to-r from-white via-zinc-200 to-purple-400 bg-clip-text text-transparent tracking-wide">AuraSound AI</span>
-        </div>
-
-        <div class="flex items-center space-x-4">
-            <div class="hidden sm:flex items-center space-x-2 bg-gradient-to-r from-purple-900/40 to-pink-900/40 border border-purple-500/30 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-inner text-purple-300">
-                <i class="fa-solid fa-volume-high text-pink-400 animate-pulse"></i>
-                <span>Web Audio Synth 引擎就緒</span>
-            </div>
-            <div class="flex items-center space-x-3 pl-2 border-l border-zinc-800">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=120" alt="Avatar" class="w-9 h-9 rounded-full object-cover ring-2 ring-purple-500/50">
-                <div class="hidden md:block text-left">
-                    <div class="text-sm font-semibold text-zinc-200">Alex Chen</div>
-                    <div class="text-xs text-zinc-400">Audio Creator</div>
+    <!-- 1. 雜誌風刊頭 (Masthead) -->
+    <header class="border-b border-ink">
+        <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-6 sm:py-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <div class="font-mono text-[11px] tracking-[0.2em] text-ink-muted uppercase mb-2">
+                        Technical Extraction Manual · Issue No. 04
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-none">
+                        咖啡沖煮全指南
+                        <span class="font-display italic font-medium text-2xl sm:text-4xl text-ink-muted ml-2 sm:ml-3">Brew Manual</span>
+                    </h1>
+                </div>
+                <div class="flex md:flex-col items-start md:items-end justify-between gap-1 font-mono text-[11px] text-ink-muted border-t border-rule pt-3 md:border-t-0 md:pt-0">
+                    <span>ARCHIVE: 09 METHODS</span>
+                    <span>EDITION: 2026 / PRINT-INSPIRED</span>
+                    <span class="text-terracotta">RATIO · TEMP · GRIND · TIMING</span>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="flex-1 flex overflow-hidden relative z-10 pb-28">
-        <aside class="w-20 lg:w-64 bg-cardBg/60 backdrop-blur-md border-r border-zinc-800/80 flex flex-col justify-between py-6 px-3 lg:px-4">
-            <nav class="space-y-2">
-                <button onclick="switchTab('explore')" id="nav-explore" class="sidebar-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl transition text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50">
-                    <i class="fa-solid fa-compass text-lg w-6 text-center"></i>
-                    <span class="hidden lg:inline font-medium">探索發現</span>
+    <!-- 2. 橫向索引與篩選列 -->
+    <nav class="border-b border-rule sticky top-0 z-30 bg-paper/95">
+        <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3.5">
+            <!-- 分類文字底線切換 -->
+            <div id="filterNav" class="flex items-center gap-5 sm:gap-7 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
+                <button data-cat="all" class="filter-tab active shrink-0 text-xs sm:text-sm font-medium tracking-wider pb-1 border-b-2 border-terracotta text-ink transition">
+                    全部 <span class="font-mono text-[11px] text-ink-muted ml-0.5">09</span>
                 </button>
-                <button onclick="switchTab('create')" id="nav-create" class="sidebar-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl transition text-purple-400 bg-purple-500/10 border border-purple-500/20">
-                    <i class="fa-solid fa-wand-magic-sparkles text-lg w-6 text-center"></i>
-                    <span class="hidden lg:inline font-medium">AI 創作中心</span>
+                <button data-cat="濾泡式" class="filter-tab shrink-0 text-xs sm:text-sm font-medium tracking-wider pb-1 border-b-2 border-transparent text-ink-muted hover:text-ink transition">
+                    濾泡式 <span class="font-mono text-[11px] ml-0.5">02</span>
                 </button>
-                <button onclick="switchTab('library')" id="nav-library" class="sidebar-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl transition text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50">
-                    <i class="fa-solid fa-music text-lg w-6 text-center"></i>
-                    <span class="hidden lg:inline font-medium">我的音樂庫</span>
+                <button data-cat="浸泡式" class="filter-tab shrink-0 text-xs sm:text-sm font-medium tracking-wider pb-1 border-b-2 border-transparent text-ink-muted hover:text-ink transition">
+                    浸泡式 <span class="font-mono text-[11px] ml-0.5">03</span>
                 </button>
-                <button onclick="switchTab('likes')" id="nav-likes" class="sidebar-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl transition text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50">
-                    <i class="fa-solid fa-heart text-lg w-6 text-center"></i>
-                    <span class="hidden lg:inline font-medium">我喜歡的</span>
+                <button data-cat="加壓萃取" class="filter-tab shrink-0 text-xs sm:text-sm font-medium tracking-wider pb-1 border-b-2 border-transparent text-ink-muted hover:text-ink transition">
+                    加壓萃取 <span class="font-mono text-[11px] ml-0.5">03</span>
                 </button>
-            </nav>
-
-            <div class="space-y-2 pt-6 border-t border-zinc-800/80">
-                <button onclick="switchTab('settings')" id="nav-settings" class="sidebar-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl transition text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50">
-                    <i class="fa-solid fa-gear text-lg w-6 text-center"></i>
-                    <span class="hidden lg:inline font-medium">系統設定</span>
+                <button data-cat="冷萃" class="filter-tab shrink-0 text-xs sm:text-sm font-medium tracking-wider pb-1 border-b-2 border-transparent text-ink-muted hover:text-ink transition">
+                    冷萃 <span class="font-mono text-[11px] ml-0.5">01</span>
                 </button>
             </div>
-        </aside>
 
-        <main class="flex-1 overflow-y-auto p-4 lg:p-8">
+            <!-- 極簡搜尋底線框 -->
+            <div class="relative w-full sm:w-64 shrink-0">
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="檢索器具或英文名稱..."
+                    class="editorial-input w-full py-1 pr-6 text-sm text-ink placeholder:text-ink-muted/70 font-sans"
+                >
+                <span class="font-mono text-[11px] text-ink-muted absolute right-0 top-1.5 pointer-events-none">/</span>
+            </div>
+        </div>
+    </nav>
 
-            <!-- TAB 1: 創作中心 -->
-            <div id="tab-create" class="tab-content max-w-4xl mx-auto space-y-6">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-cardBg/40 border border-zinc-800/80 p-6 rounded-2xl backdrop-blur-md">
-                    <div>
-                        <h1 class="text-2xl font-bold tracking-tight text-white mb-1">AI 智慧音樂生成</h1>
-                        <p class="text-sm text-zinc-400">透過即時 Web Audio 合成引擎，將你的提示詞化為獨一無二的即時旋律。</p>
-                    </div>
-                    <div class="flex items-center space-x-3 bg-zinc-900/80 border border-zinc-800 px-4 py-2 rounded-xl">
-                        <span class="text-xs font-medium text-zinc-300">自訂進階模式 (Custom)</span>
-                        <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="custom-mode-toggle" class="sr-only peer" checked onchange="toggleCustomMode()">
-                            <div class="w-11 h-6 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
-                        </label>
-                    </div>
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-5 sm:px-8 lg:px-12">
+
+        <!-- 3. 研磨度游標卡尺刻度表 -->
+        <section class="py-8 sm:py-10 border-b border-rule">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+                <div class="flex items-baseline gap-3">
+                    <span class="font-mono text-xs text-terracotta tracking-widest">FIG. 00</span>
+                    <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink">研磨度刻度對照尺</h2>
+                    <span class="font-display italic text-sm text-ink-muted">Grind Size Calibration</span>
                 </div>
+                <p class="font-mono text-[11px] text-ink-muted">0.2 mm (Extra Fine) — 1.2 mm (Coarse)</p>
+            </div>
 
-                <div class="bg-cardBg/60 border border-zinc-800/80 rounded-2xl p-6 lg:p-8 space-y-6 backdrop-blur-md shadow-xl">
-                    <div class="space-y-2">
-                        <div class="flex justify-between items-center">
-                            <label class="text-sm font-semibold text-zinc-200 flex items-center space-x-2">
-                                <i class="fa-solid fa-sliders text-purple-400"></i>
-                                <span>音樂風格與提示詞 (Style of Music)</span>
-                            </label>
-                            <span class="text-xs text-zinc-500">將影響即時合成音色</span>
+            <!-- 游標卡尺視覺軸 -->
+            <div class="border-t border-b border-ink bg-paper-alt/40">
+                <div id="grindScaleGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-rule">
+                    <!-- JS 動態生成 6 段單線點陣顆粒 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 雜誌目錄式格線 (Editorial Index Grid) -->
+        <section class="py-8 sm:py-12">
+            <div class="flex items-baseline justify-between mb-6">
+                <div class="flex items-baseline gap-3">
+                    <span class="font-mono text-xs text-terracotta tracking-widest">INDEX</span>
+                    <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink">沖煮器具目錄</h2>
+                </div>
+                <span id="countDisplay" class="font-mono text-xs text-ink-muted">SHOWING 09 / 09</span>
+            </div>
+
+            <!-- 3 欄無陰影 1px 細線分隔格線 -->
+            <div id="indexGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-rule">
+                <!-- JS 動態生成 01–09 單線製圖卡片 -->
+            </div>
+
+            <div id="emptyNotice" class="hidden py-20 text-center border-t border-b border-rule">
+                <p class="font-serif text-lg text-ink">查無符合條件的沖煮方式</p>
+                <p class="font-mono text-xs text-ink-muted mt-2">PLEASE CLEAR SEARCH QUERY OR SELECT ANOTHER CATEGORY.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 極簡頁尾 -->
+    <footer class="border-t border-ink mt-8">
+        <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
+            <span>COFFEE BREWING MANUAL — TECHNICAL LINE-ART EDITION</span>
+            <span>ALL RATIOS MEASURED BY WEIGHT (GRAMS)</span>
+        </div>
+    </footer>
+
+    <!-- 5. 雙欄滑出式詳細沖煮閱讀抽屜 (Editorial Detail Drawer) -->
+    <div id="detailOverlay" class="fixed inset-0 z-50 hidden bg-ink/50 justify-end">
+        <div id="detailDrawer" class="drawer-enter bg-paper w-full max-w-[1100px] h-full overflow-y-auto border-l border-ink flex flex-col">
+            
+            <!-- 抽屜頂部導覽列 -->
+            <div class="sticky top-0 z-20 bg-paper border-b border-ink px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-3 min-w-0">
+                    <span id="drawerIndex" class="font-mono text-sm font-semibold text-terracotta">01</span>
+                    <h2 id="drawerTitle" class="font-serif text-xl sm:text-2xl font-bold text-ink truncate"></h2>
+                    <span id="drawerEnglish" class="font-display italic text-base text-ink-muted hidden sm:inline truncate"></span>
+                </div>
+                <button id="closeDrawerBtn" class="font-mono text-xs tracking-widest uppercase px-3 py-1.5 border border-ink hover:bg-ink hover:text-paper transition shrink-0">
+                    CLOSE [ESC]
+                </button>
+            </div>
+
+            <!-- 雙欄雜誌閱讀內容 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 flex-1">
+                
+                <!-- 左欄：大型剖面構造圖、參數表、粉水比計算機、職人碼錶 -->
+                <aside class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-rule p-5 sm:p-8 space-y-8 bg-paper-alt/35">
+                    
+                    <!-- 大型技術剖面圖 SVG -->
+                    <div>
+                        <div class="flex items-center justify-between font-mono text-[10px] text-ink-muted tracking-widest uppercase mb-2">
+                            <span>CROSS-SECTION DIAGRAM</span>
+                            <span id="drawerCategoryTag" class="text-terracotta"></span>
                         </div>
-                        <div class="relative">
-                            <textarea id="prompt-input" rows="3" class="w-full bg-zinc-900/90 border border-zinc-700/60 rounded-xl p-4 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-purple-500 transition resize-none" placeholder="例如：Dreamy lofi synth, ambient chord progression, relaxing study vibes..."></textarea>
-                            <div class="absolute bottom-3 right-3 flex space-x-2">
-                                <button onclick="fillRandomPrompt()" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs px-2.5 py-1.5 rounded-lg border border-zinc-700 transition flex items-center space-x-1.5">
-                                    <i class="fa-solid fa-dice text-purple-400"></i>
-                                    <span>隨機範例</span>
-                                </button>
+                        <div id="drawerHeroSvg" class="w-full aspect-[4/3] bg-paper border border-rule p-4 flex items-center justify-center"></div>
+                    </div>
+
+                    <!-- 完整技術參數表 -->
+                    <div>
+                        <h3 class="font-mono text-[11px] tracking-[0.15em] text-ink-muted uppercase pb-2 border-b border-ink mb-3">
+                            Specifications · 萃取參數
+                        </h3>
+                        <dl class="divide-y divide-rule text-sm">
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-ink-muted">建議粉水比</dt>
+                                <dd id="specRatio" class="font-mono font-medium text-ink"></dd>
                             </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-ink-muted">水溫範圍</dt>
+                                <dd id="specTemp" class="font-mono font-medium text-ink"></dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-ink-muted">研磨刻度</dt>
+                                <dd id="specGrind" class="font-mono font-medium text-ink text-right"></dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-ink-muted">目標萃取時間</dt>
+                                <dd id="specTime" class="font-mono font-medium text-ink"></dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-ink-muted">操作難度</dt>
+                                <dd id="specDiff" class="font-mono font-medium text-terracotta"></dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <!-- 極簡雙向粉水比計算器 -->
+                    <div class="border border-ink bg-paper p-5">
+                        <div class="flex items-center justify-between mb-4 pb-2 border-b border-rule">
+                            <span class="font-mono text-[11px] tracking-[0.15em] uppercase text-ink">Ratio Calculator</span>
+                            <span class="font-mono text-[11px] text-terracotta">1 : <span id="calcRatioLabel">15</span></span>
                         </div>
-                    </div>
-
-                    <div class="space-y-2">
-                        <label class="text-xs font-medium text-zinc-400">曲風標籤快速點選：</label>
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="appendGenre('Lofi Synth Ambient')" class="bg-zinc-900 hover:bg-purple-600/20 text-zinc-300 hover:text-purple-300 border border-zinc-800 text-xs px-3 py-1.5 rounded-lg transition">Lofi 療癒琴音</button>
-                            <button onclick="appendGenre('Cyberpunk Bass Wave')" class="bg-zinc-900 hover:bg-purple-600/20 text-zinc-300 hover:text-purple-300 border border-zinc-800 text-xs px-3 py-1.5 rounded-lg transition">賽博龐克重低音</button>
-                            <button onclick="appendGenre('Cinematic Orchestral Strings')" class="bg-zinc-900 hover:bg-purple-600/20 text-zinc-300 hover:text-purple-300 border border-zinc-800 text-xs px-3 py-1.5 rounded-lg transition">史詩交響弦樂</button>
-                            <button onclick="appendGenre('Chill Acoustic Melody')" class="bg-zinc-900 hover:bg-purple-600/20 text-zinc-300 hover:text-purple-300 border border-zinc-800 text-xs px-3 py-1.5 rounded-lg transition">民謠輕柔旋律</button>
-                        </div>
-                    </div>
-
-                    <div id="custom-lyrics-section" class="space-y-3 pt-4 border-t border-zinc-800/80">
-                        <div class="flex justify-between items-center">
-                            <label class="text-sm font-semibold text-zinc-200 flex items-center space-x-2">
-                                <i class="fa-solid fa-microphone-lines text-pink-400"></i>
-                                <span>歌詞與段落結構 (Lyrics & Structure)</span>
-                            </label>
-                            <button onclick="generateAiLyrics()" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white text-xs px-3.5 py-1.5 rounded-lg transition flex items-center space-x-1.5 shadow-md shadow-purple-600/20 font-medium">
-                                <i class="fa-solid fa-wand-magic"></i>
-                                <span>AI 幫我寫歌詞</span>
-                            </button>
-                        </div>
-                        <textarea id="lyrics-input" rows="5" class="w-full bg-zinc-900/90 border border-zinc-700/60 rounded-xl p-4 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-purple-500 transition font-mono resize-none" placeholder="[Verse 1]
-深夜的城市 霓虹閃爍著微光..."></textarea>
-                    </div>
-
-                    <div class="pt-4 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <div class="flex items-center space-x-4">
-                            <label class="flex items-center space-x-2 cursor-pointer">
-                                <input type="checkbox" id="instrumental-check" class="w-4 h-4 rounded bg-zinc-900 border-zinc-700 text-purple-600 focus:ring-purple-500">
-                                <span class="text-sm text-zinc-300">純音樂 (Instrumental Only)</span>
-                            </label>
-                        </div>
-                        <button onclick="startGeneration()" class="w-full sm:w-auto bg-gradient-to-r from-purple-600 via-purple-500 to-pink-500 hover:opacity-95 text-white font-semibold px-8 py-3.5 rounded-xl shadow-lg shadow-purple-600/30 transition flex items-center justify-center space-x-2 group">
-                            <i class="fa-solid fa-bolt text-amber-300 group-hover:scale-110 transition-transform"></i>
-                            <span>立即合成 AI 音樂</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 生成進度對話框 -->
-                <div id="generation-loader" class="hidden bg-cardBg/90 border border-purple-500/40 rounded-2xl p-8 backdrop-blur-xl text-center space-y-6 shadow-2xl relative overflow-hidden">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/50 animate-bounce">
-                        <i class="fa-solid fa-compact-disc text-white text-2xl animate-spin"></i>
-                    </div>
-                    <div class="space-y-2">
-                        <h3 id="loader-title" class="text-xl font-bold text-white">正在初始化音頻合成...</h3>
-                        <p id="loader-desc" class="text-sm text-zinc-400">Web Audio 引擎正在建立和弦與旋律架構</p>
-                    </div>
-                    <div class="max-w-md mx-auto bg-zinc-900 rounded-full h-2.5 overflow-hidden border border-zinc-800">
-                        <div id="loader-progress" class="bg-gradient-to-r from-purple-500 to-pink-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB 2: 探索發現 -->
-            <div id="tab-explore" class="tab-content hidden max-w-6xl mx-auto space-y-8">
-                <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-purple-900/50 via-zinc-900 to-indigo-900/40 border border-purple-500/20 p-8 lg:p-12">
-                    <div class="max-w-xl space-y-4">
-                        <span class="bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs px-3.5 py-1 rounded-full font-medium">🔥 Web Audio 即時合成推薦</span>
-                        <h1 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight">探索未來感 AI 聲景</h1>
-                        <p class="text-zinc-300 text-sm leading-relaxed">點擊播放任意預設單曲，瀏覽器將會即時演算並彈奏出動人的合成音樂。</p>
-                        <button onclick="switchTab('create')" class="bg-white text-zinc-900 font-semibold px-6 py-3 rounded-xl shadow-lg hover:bg-zinc-200 transition text-sm">
-                            開始創作音樂
-                        </button>
-                    </div>
-                </div>
-
-                <div class="space-y-4">
-                    <h2 class="text-xl font-bold text-white">精選即時合成單曲</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="explore-grid"></div>
-                </div>
-            </div>
-
-            <!-- TAB 3: 我的音樂庫 -->
-            <div id="tab-library" class="tab-content hidden max-w-5xl mx-auto space-y-6">
-                <div class="flex justify-between items-center bg-cardBg/40 border border-zinc-800/80 p-6 rounded-2xl backdrop-blur-md">
-                    <div>
-                        <h1 class="text-2xl font-bold text-white mb-1">我的音樂庫</h1>
-                        <p class="text-sm text-zinc-400">管理所有由你生成的即時音樂作品。</p>
-                    </div>
-                    <button onclick="switchTab('create')" class="bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg transition">
-                        + 新增創作
-                    </button>
-                </div>
-                <div class="space-y-4" id="library-list"></div>
-            </div>
-
-            <!-- TAB 4: 我喜歡的 -->
-            <div id="tab-likes" class="tab-content hidden max-w-5xl mx-auto space-y-6">
-                <div class="bg-cardBg/40 border border-zinc-800/80 p-6 rounded-2xl backdrop-blur-md">
-                    <h1 class="text-2xl font-bold text-white mb-1">我喜歡的音樂</h1>
-                    <p class="text-sm text-zinc-400">你收藏的精選音樂作品列表。</p>
-                </div>
-                <div class="space-y-4" id="likes-list"></div>
-            </div>
-
-            <!-- TAB 5: 系統設定 -->
-            <div id="tab-settings" class="tab-content hidden max-w-3xl mx-auto space-y-6">
-                <div class="bg-cardBg/60 border border-zinc-800/80 rounded-2xl p-8 backdrop-blur-md space-y-6">
-                    <h1 class="text-2xl font-bold text-white">音訊與系統設定</h1>
-                    <div class="space-y-4 pt-4 border-t border-zinc-800">
-                        <div class="flex justify-between items-center">
+                        <div class="grid grid-cols-2 gap-4 mb-4">
                             <div>
-                                <div class="font-medium text-white">Web Audio 合成波形</div>
-                                <div class="text-xs text-zinc-400">預設使用 Sine 與 Triangle 複合振盪器</div>
+                                <label for="calcCoffeeInput" class="block font-mono text-[10px] text-ink-muted uppercase mb-1">Coffee Dose (g)</label>
+                                <input id="calcCoffeeInput" type="number" min="1" max="500" step="0.5" class="editorial-input w-full py-1 font-mono text-xl font-medium text-ink">
                             </div>
-                            <span class="bg-purple-500/20 text-purple-300 text-xs px-3 py-1 rounded-full font-medium border border-purple-500/30">運行正常</span>
+                            <div>
+                                <label for="calcWaterInput" class="block font-mono text-[10px] text-ink-muted uppercase mb-1">Total Water (ml)</label>
+                                <input id="calcWaterInput" type="number" min="1" max="5000" step="5" class="editorial-input w-full py-1 font-mono text-xl font-medium text-ink">
+                            </div>
+                        </div>
+                        <!-- 分段注水參考 -->
+                        <div class="pt-3 border-t border-rule font-mono text-xs text-ink-muted flex flex-col gap-1">
+                            <div class="flex justify-between">
+                                <span>悶蒸 / 啟動注水 (約 2x 粉重)</span>
+                                <span id="calcBloomHint" class="text-ink font-medium">30 g</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>預估成品杯數 (150ml/杯)</span>
+                                <span id="calcCupsHint" class="text-ink font-medium">1.5 cups</span>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
 
-        </main>
+                    <!-- 職人黑白等寬碼錶計時器 -->
+                    <div class="border border-ink bg-ink text-paper p-5">
+                        <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.15em] text-paper/60 uppercase mb-3">
+                            <span>Brew Stopwatch</span>
+                            <span id="timerPhase" class="text-[#E09F7D]">STANDBY</span>
+                        </div>
+                        <div id="timerClock" class="font-mono text-4xl sm:text-5xl font-medium tracking-wider mb-5">00:00.0</div>
+                        <div class="grid grid-cols-3 gap-2 font-mono text-xs">
+                            <button id="timerToggleBtn" class="py-2 border border-paper bg-paper text-ink font-semibold hover:bg-paper-alt transition">START</button>
+                            <button id="timerResetBtn" class="py-2 border border-paper/40 text-paper hover:border-paper transition">RESET</button>
+                            <div class="py-2 px-2 border border-paper/20 text-center text-[10px] text-paper/60 flex items-center justify-center">
+                                REF: <span id="timerRefTarget" class="ml-1 text-paper">02:45</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 所需器具清單 -->
+                    <div>
+                        <h3 class="font-mono text-[11px] tracking-[0.15em] text-ink-muted uppercase pb-2 border-b border-ink mb-3">
+                            Equipment · 所需器具
+                        </h3>
+                        <ul id="drawerEquipment" class="space-y-1.5 text-sm text-ink list-disc list-inside marker:text-terracotta"></ul>
+                    </div>
+
+                </aside>
+
+                <!-- 右欄：風味引言、編號式圖文步驟（可點擊放大）、技術備註 -->
+                <div class="lg:col-span-7 p-5 sm:p-8 lg:p-10 space-y-10">
+                    
+                    <!-- 編輯導言 -->
+                    <div class="border-b border-rule pb-6">
+                        <span class="font-mono text-[11px] text-terracotta tracking-widest uppercase block mb-2">Overview</span>
+                        <p id="drawerDesc" class="font-serif text-lg sm:text-xl leading-relaxed text-ink"></p>
+                    </div>
+
+                    <!-- 編號式單線步驟圖解 -->
+                    <div>
+                        <div class="flex items-baseline justify-between mb-6 pb-2 border-b border-ink">
+                            <h3 class="font-serif text-xl font-bold text-ink">沖煮步驟圖解</h3>
+                            <span class="font-mono text-[11px] text-ink-muted">CLICK DIAGRAM TO ENLARGE</span>
+                        </div>
+                        <div id="drawerSteps" class="divide-y divide-rule">
+                            <!-- JS 動態生成單線步驟圖解列表 -->
+                        </div>
+                    </div>
+
+                    <!-- 技術備註與常見失誤 -->
+                    <div class="border-t border-b border-ink py-6 bg-paper-alt/30 px-5">
+                        <h3 class="font-mono text-[11px] tracking-[0.15em] text-terracotta uppercase mb-3">
+                            Technical Notes · 風味關鍵提醒
+                        </h3>
+                        <ul id="drawerTips" class="space-y-2.5 text-sm text-ink leading-relaxed list-decimal list-inside marker:font-mono marker:text-ink-muted"></ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </div>
 
-    <div id="bottom-player" class="fixed bottom-0 left-0 right-0 z-50 bg-cardBg/95 backdrop-blur-xl border-t border-zinc-800 px-4 lg:px-8 py-3 flex items-center justify-between shadow-2xl">
-        <div class="flex items-center space-x-3 w-1/4 min-w-[200px]">
-            <img id="player-img" src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&q=80&w=120" class="w-12 h-12 rounded-xl object-cover shadow-md" alt="Album Cover">
-            <div class="overflow-hidden">
-                <div id="player-title" class="text-sm font-bold text-white truncate">選擇一首歌曲開始即時播放</div>
-                <div id="player-genre" class="text-xs text-zinc-400 truncate">Web Audio Synth Studio</div>
-            </div>
-            <button onclick="toggleLikeCurrent()" class="text-zinc-400 hover:text-pink-500 transition pl-2">
-                <i id="player-like-icon" class="fa-regular fa-heart text-lg"></i>
+    <!-- 步驟圖解放大檢視 (Lightbox) -->
+    <div id="lightbox" class="fixed inset-0 z-[60] hidden bg-ink/80 items-center justify-center p-4 sm:p-8">
+        <div class="bg-paper border border-ink max-w-lg w-full p-6 sm:p-8 relative">
+            <button id="closeLightboxBtn" class="absolute top-4 right-4 font-mono text-xs px-2.5 py-1 border border-ink hover:bg-ink hover:text-paper transition">
+                CLOSE
             </button>
-        </div>
-
-        <div class="flex flex-col items-center w-2/4 max-w-xl space-y-1.5">
-            <div class="flex items-center space-x-6">
-                <button onclick="playPreviousSong()" class="text-zinc-400 hover:text-white transition"><i class="fa-solid fa-backward-step"></i></button>
-                <button onclick="togglePlayPause()" id="play-pause-btn" class="w-10 h-10 rounded-full bg-purple-600 hover:bg-purple-500 text-white flex items-center justify-center shadow-lg shadow-purple-600/30 transition transform hover:scale-105">
-                    <i id="play-pause-icon" class="fa-solid fa-play"></i>
-                </button>
-                <button onclick="playNextSong()" class="text-zinc-400 hover:text-white transition"><i class="fa-solid fa-forward-step"></i></button>
-            </div>
-            <div class="w-full flex items-center space-x-3 text-xs text-zinc-500">
-                <span id="current-time">0:00</span>
-                <div class="flex-1 bg-zinc-800 h-1.5 rounded-full overflow-hidden cursor-pointer" onclick="seekSong(event)">
-                    <div id="song-progress" class="bg-gradient-to-r from-purple-500 to-pink-500 h-1.5 w-0 rounded-full"></div>
-                </div>
-                <span id="total-time">3:00</span>
-            </div>
-        </div>
-
-        <div class="hidden md:flex items-center justify-end space-x-4 w-1/4">
-            <div class="flex items-center space-x-1 h-6 px-3 bg-zinc-900/80 border border-zinc-800 rounded-lg">
-                <div class="w-1 bg-purple-500 rounded-full waveform-bar" style="animation-delay: 0s;"></div>
-                <div class="w-1 bg-pink-500 rounded-full waveform-bar" style="animation-delay: 0.2s;"></div>
-                <div class="w-1 bg-purple-400 rounded-full waveform-bar" style="animation-delay: 0.4s;"></div>
-            </div>
-            <div class="flex items-center space-x-2 text-zinc-400">
-                <i class="fa-solid fa-volume-high text-sm"></i>
-                <input type="range" min="0" max="100" value="80" class="w-20 accent-purple-500 bg-zinc-800 h-1 rounded-lg cursor-pointer" oninput="adjustVolume(this.value)">
-            </div>
-        </div>
-    </div>
-
-    <!-- 自定義訊息對話框 -->
-    <div id="custom-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden">
-        <div class="bg-cardBg border border-zinc-800 rounded-2xl p-6 max-w-sm w-full mx-4 shadow-2xl modal-animation space-y-4">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
-                    <i class="fa-solid fa-bell text-lg"></i>
-                </div>
-                <h3 id="modal-title" class="text-lg font-bold text-white">系統提示</h3>
-            </div>
-            <p id="modal-desc" class="text-sm text-zinc-300 leading-relaxed">提示內容...</p>
-            <div class="flex justify-end pt-2">
-                <button onclick="closeCustomModal()" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition shadow-md">
-                    確定
-                </button>
-            </div>
+            <div id="lightboxMeta" class="font-mono text-[11px] text-terracotta tracking-widest uppercase mb-4"></div>
+            <div id="lightboxSvg" class="w-full aspect-square bg-paper border border-rule p-4 mb-5 flex items-center justify-center"></div>
+            <h4 id="lightboxTitle" class="font-serif text-xl font-bold text-ink mb-2"></h4>
+            <p id="lightboxText" class="text-sm text-ink-muted leading-relaxed"></p>
         </div>
     </div>
 
     <script>
-        // Web Audio API 合成器核心
-        let audioCtx = null;
-        let synthInterval = null;
-        let isPlaying = false;
-        let currentPlayingId = null;
-        let currentProgressSec = 0;
-        let totalDurationSec = 180;
-        let masterGain = null;
+        /* =========================================================
+           1. 建築製圖 / 單色墨線剖面圖 SVG (Technical Line-Art)
+              主線條: #1C1917 (1.3px), 水流/壓力/溫度標註: #8C4A2F (虛線)
+        ========================================================= */
+        const techHeroSvgs = {
+            'drip-bag': `
+                <svg viewBox="0 0 220 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <!-- 輔助中心線 -->
+                    <line x1="110" y1="10" x2="110" y2="150" stroke="#D5CEC2" stroke-width="0.8" stroke-dasharray="3 3"/>
+                    <!-- 杯身剖面 -->
+                    <path d="M68 62 L152 62 L147 136 L73 136 Z" stroke="#1C1917" stroke-width="1.4"/>
+                    <path d="M152 78 L168 78 C176 78 176 116 168 116 L149 116" stroke="#1C1917" stroke-width="1.4"/>
+                    <!-- 咖啡液面 -->
+                    <line x1="72" y1="112" x2="148" y2="112" stroke="#8C4A2F" stroke-width="1.2" stroke-dasharray="4 2"/>
+                    <!-- 掛耳與濾袋 -->
+                    <path d="M68 62 L56 62 L56 80 L69 80 M152 62 L164 62 L164 80 L151 80" stroke="#1C1917" stroke-width="1.3"/>
+                    <path d="M78 46 L142 46 L134 94 L86 94 Z" fill="#F4F1EA" stroke="#1C1917" stroke-width="1.3"/>
+                    <!-- 咖啡粉斜線填充示意 -->
+                    <path d="M84 78 L136 78 L134 94 L86 94 Z" fill="#EDE8DE" stroke="#1C1917" stroke-width="1"/>
+                    <!-- 注水軌跡 -->
+                    <path d="M148 18 C126 22 114 28 110 46" stroke="#8C4A2F" stroke-width="1.4" stroke-dasharray="4 3"/>
+                    <line x1="110" y1="94" x2="110" y2="112" stroke="#8C4A2F" stroke-width="1.2" stroke-dasharray="2 2"/>
+                    <!-- 尺寸標註 -->
+                    <text x="160" y="22" font-family="IBM Plex Mono" font-size="8" fill="#8C4A2F">90°C H2O</text>
+                    <text x="16" y="115" font-family="IBM Plex Mono" font-size="8" fill="#6A625A">150ml</text>
+                </svg>`,
 
-        function initAudioContext() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                masterGain = audioCtx.createGain();
-                masterGain.gain.value = 0.3;
-                masterGain.connect(audioCtx.destination);
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+            'steep-bag': `
+                <svg viewBox="0 0 220 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <line x1="110" y1="12" x2="110" y2="148" stroke="#D5CEC2" stroke-width="0.8" stroke-dasharray="3 3"/>
+                    <!-- 杯體 -->
+                    <path d="M64 46 L156 46 L151 136 L69 136 Z" stroke="#1C1917" stroke-width="1.4"/>
+                    <path d="M156 64 L172 64 C180 64 180 108 172 108 L153 108" stroke="#1C1917" stroke-width="1.4"/>
+                    <!-- 水位 -->
+                    <line x1="66" y1="62" x2="154" y2="62" stroke="#8C4A2F" stroke-width="1.2"/>
+                    <!-- 浸泡袋 -->
+                    <rect x="88" y="76" width="44" height="48" fill="#EDE8DE" stroke="#1C1917" stroke-width="1.3"/>
+                    <line x1="88" y1="98" x2="132" y2="98" stroke="#1C1917" stroke-width="0.9" stroke-dasharray="2 2"/>
+                    <!-- 棉繩與標籤 -->
+                    <path d="M110 76 L110 38 C110 26 134 26 142 40 L158 58" stroke="#1C1917" stroke-width="1.1"/>
+                    <rect x="152" y="54" width="18" height="22" fill="#F4F1EA" stroke="#1C1917" stroke-width="1.2"/>
+                    <!-- 擴散箭頭 -->
+                    <path d="M84 100 L74 100 M136 100 L146 100" stroke="#8C4A2F" stroke-width="1.1" stroke-dasharray="2 2"/>
+                    <text x="16" y="65" font-family="IBM Plex Mono" font-size="8" fill="#8C4A2F">160ml</text>
+                    <text x="16" y="128" font-family="IBM Plex Mono" font-size="8" fill="#6A625A">3-5 MIN</text>
+                </svg>`,
+
+            'pour-over': `
+                <svg viewBox="0 0 220 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <line x1="100" y1="8" x2="100" y2="152" stroke="#D5CEC2" stroke-width="0.8" stroke-dasharray="3 3"/>
+                    <!-- 分享壺 -->
+                    <path d="M74 88 L126 88 L138 138 L62 138 Z" stroke="#1C1917" stroke-width="1.4"/>
+                    <path d="M129 98 C148 98 148 128 134 130" stroke="#1C1917" stroke-width="1.3"/>
+                    <line x1="66" y1="118" x2="134" y2="118" stroke="#8C4A2F" stroke-width="1.2"/>
+                    <!-- V60 錐形濾杯 60度 -->
+                    <path d="M56 38 L144 38 L108 88 L92 88 Z" fill="#F4F1EA" stroke="#1C1917" stroke-width="1.4"/>
+                    <line x1="66" y1="38" x2="96" y2="88" stroke="#D5CEC2" stroke-width="1"/>
+                    <line x1="134" y1="38" x2="104" y2="88" stroke="#D5CEC2" stroke-width="1"/>
+                    <!-- 咖啡粉層 -->
+                    <path d="M79 70 L121 70 L108 88 L92 88 Z" fill="#EDE8DE" stroke="#1C1917" stroke-width="1"/>
+                    <!-- 手沖細口水流 -->
+                    <path d="M168 18 L194 18 L196 54 L166 54 Z" stroke="#1C1917" stroke-width="1.2"/>
+                    <path d="M166 44 C142 44 136 18 112 18" stroke="#1C1917" stroke-width="1.3"/>
+                    <path d="M112 18 C102 18 100 32 100 66" stroke="#8C4A2F" stroke-width="1.4" stroke-dasharray="3 2"/>
+                    <line x1="100" y1="88" x2="100" y2="118" stroke="#8C4A2F" stroke-width="1.2" stroke-dasharray="2 2"/>
+                    <!-- 角度標註 -->
+                    <text x="24" y="48" font-family="IBM Plex Mono" font-size="8" fill="#6A625A">60° CONE</text>
+                    <text x="24" y="122" font-family="IBM Plex Mono" font-size="8" fill="#8C4A2F">225ml</text>
+                </svg>`,
+
+            'french-press': `
+                <svg viewBox="0 0 220 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <line x1="110" y1="8" x2="110" y2="152" stroke="#D5CEC2" stroke-width="0.8" stroke-dasharray="3 3"/>
+                    <!-- 玻璃壺體 -->
+                    <rect x="74" y="44" width="72" height="94" stroke="#1C1917" stroke-width="1.4"/>
+                    <path d="M146 56 L166 56 L166 120 L146 120" stroke="#1C1917" stroke-width="1.4"/>
+                    <!-- 壺蓋 -->
+                    <line x1="68" y1="44" x2="152" y2="44" stroke="#1C1917" stroke-width="1.6"/>
+                    <rect x="103" y="14" width="14" height="8" stroke="#1C1917" stroke-width="1.3"/>
+                    <!-- 壓桿與金屬濾網 -->
+                    <line x1="110" y1="22" x2="110" y2="108" stroke="#1C1917" stroke-width="1.4"/>
+                    <line x1="76" y1="108" x2="144" y2="108" stroke="#1C1917" stroke-width="2"/>
+                    <!-- 咖啡粉底層 -->
+                    <rect x="75" y="124" width="70" height="13" fill="#EDE8DE" stroke="#1C1917" stroke-width="1"/>
+                    <!-- 水位 -->
+                    <line x1="75" y1="62" x2="145" y2="62" stroke="#8C4A2F" stroke-width="1.2"/>
+                    <!-- 下壓方向箭頭 -->
+                    <path d="M54 44 L54 108 M50 102 L54 108 L58 102" stroke="#8C4A2F" stroke-width="1.3"/>
+                    <text x="16" y="76" font-family="IBM Plex Mono" font-size="8" fill="#8C4A2F">PRESS</text>
+                    <text x="156" y="134" font-family="IBM Plex Mono" font-size="8" fill="#6A625A">COARSE</text>
+                </svg>`,
+
+            'moka-pot': `
+                <svg viewBox="0 0 220 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <line x1="110" y1="8" x2="110" y2="152" stroke="#D5CEC2" stroke-width="0.8" stroke-dasharray="3 3"/>
+                    <!-- 上壺身 -->
+                    <path d="M74 34 L146 34 L132 82 L88 82 Z" stroke="#1C1917" stroke-width="1.4"/>
+                    <path d="M72 34 L148 34 L110 18 Z" stroke="#1C1917" stroke-width="1.4"/>
+                    <path d="M138 44 L164 46 L160 88 L150 88 L152 54 L136 52" stroke="#1C1917" stroke-width="1.4"/>
+                    <!-- 中央導管 -->
+                    <rect x="106" y="42" width="8" height="40" stroke="#1C1917" stroke-width="1"/>
+                    <!-- 粉槽與接合處 -->
+                    <line x1="82" y1="82" x2="138" y2="82" stroke="#1C1917" stroke-width="2.2"/>
+                    <rect x="86" y="84" width="48" height="10" fill="#EDE8DE" stroke="#1C1917" stroke-width="1"/>
+                    <!-- 下壺身 -->
+                    <path d="M88 82 L132 82 L144 138 L76 138 Z" stroke="#1C1917" stroke-width="1.4"/>
+                    <!-- 洩壓閥 -->
+                    <circle cx="128" cy="108" r="4" stroke="#8C4A2F" stroke-width="1.4"/>
+                    <!-- 水位與蒸汽箭頭 -->
+                    <line x1="80" y1="116" x2="140" y2="116" stroke="#8C4A2F" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <path d="M110 112 L110 46" stroke="#8C4A2F" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <text x="14" y="119" font-family="IBM Plex Mono" font-size="8" fill="#8C4A2F">MAX WATER</text>
+                    <text x="148" y="111" font-family="IBM Plex Mono" font-size="8" fill="#6A625A">VALVE</text>
+                </svg>`,
+
+            'espresso': `
+                <svg viewBox="0 0 220 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <!-- 機身外框 -->
+                    <rect x="46" y="18" width="128" height="122" stroke="#1C1917" stroke-width="1.4"/>
+                    <line x1="46" y1="44" x2="174" y2="44" stroke="#1C1917" stroke-width="1.2"/>
+                    <!-- 壓力錶 -->
+                    <circle cx="110" cy="31" r="8" stroke="#1C1917" stroke-width="1.2"/>
+                    <line x1="110" y1="31" x2="115" y2="27" stroke="#8C4A2F" stroke-width="1.3"/>
+                    <!-- 沖煮頭 -->
+                    <rect x="86" y="44" width="48" height="22" fill="#EDE8DE" stroke="#1C1917" stroke-width="1.3"/>
+                    <!-- 手把 Portafilter -->
+                    <path d="M134 62 L188 72 L186 78 L134 68" stroke="#1C1917" stroke-width="1.4"/>
+                    <path d="M102 66 L102 74 M118 66 L118 74" stroke="#1C1917" stroke-width="1.3"/>
+                    <!-- 萃取雙流 -->
+                    <line x1="102" y1="74" x2="102" y2="110" stroke="#8C4A2F" stroke-width="1.5"/>
+                    <line x1="118" y1="74" x2="118" y2="110" stroke="#8C4A2F" stroke-width="1.5"/>
+                    <!-- 濃縮杯 -->
+                    <path d="M90 106 L130 106 L126 128 L94 128 Z" stroke="#1C1917" stroke-width="1.4"/>
+                    <!-- 底座集水盤 -->
+                    <line x1="46" y1="128" x2="174" y2="128" stroke="#1C1917" stroke-width="1.4"/>
+                    <text x="54" y="34" font-family="IBM Plex Mono" font-size="8" fill="#8C4A2F">9 BAR</text>
+                    <text x="136" y="122" font-family="IBM Plex Mono" font-size="8" fill="#6A625A">28 SEC</text>
+                </svg>`,
+
+            'aeropress': `
+                <svg viewBox="0 0 220 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <line x1="110" y1="8" x2="110" y2="152" stroke="#D5CEC2" stroke-width="0.8" stroke-dasharray="3 3"/>
+                    <!-- 頂部壓柄 -->
+                    <line x1="74" y1="18" x2="146" y2="18" stroke="#1C1917" stroke-width="2.2"/>
+                    <!-- 內管活塞 -->
+                    <rect x="88" y="18" width="44" height="44" fill="#EDE8DE" stroke="#1C1917" stroke-width="1.3"/>
+                    <rect x="86" y="56" width="48" height="7" stroke="#1C1917" stroke-width="1.5"/>
+                    <!-- 外筒身 -->
+                    <rect x="84" y="42" width="52" height="58" stroke="#1C1917" stroke-width="1.4"/>
+                    <line x1="84" y1="74" x2="94" y2="74" stroke="#1C1917" stroke-width="1"/>
+                    <line x1="84" y1="84" x2="94" y2="84" stroke="#1C1917" stroke-width="1"/>
+                    <!-- 濾蓋底座 -->
+                    <line x1="72" y1="100" x2="148" y2="100" stroke="#1C1917" stroke-width="2.2"/>
+                    <!-- 下方承接杯 -->
+                    <path d="M82 100 L138 100 L134 140 L86 140 Z" stroke="#1C1917" stroke-width="1.4"/>
+                    <!-- 氣壓向下箭頭 -->
+                    <path d="M162 28 L162 72 M158 66 L162 72 L166 66" stroke="#8C4A2F" stroke-width="1.4"/>
+                    <text x="170" y="52" font-family="IBM Plex Mono" font-size="8" fill="#8C4A2F">AIR</text>
+                    <text x="14" y="96" font-family="IBM Plex Mono" font-size="8" fill="#6A625A">88°C</text>
+                </svg>`,
+
+            'clever-dripper': `
+                <svg viewBox="0 0 220 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <line x1="110" y1="8" x2="110" y2="152" stroke="#D5CEC2" stroke-width="0.8" stroke-dasharray="3 3"/>
+                    <!-- 聰明濾杯本體 -->
+                    <path d="M62 26 L158 26 L136 82 L84 82 Z" stroke="#1C1917" stroke-width="1.4"/>
+                    <path d="M153 38 C174 38 174 68 144 68" stroke="#1C1917" stroke-width="1.4"/>
+                    <!-- 內部浸泡液面 -->
+                    <line x1="68" y1="44" x2="152" y2="44" stroke="#8C4A2F" stroke-width="1.2"/>
+                    <path d="M80 68 L140 68 L136 82 L84 82 Z" fill="#EDE8DE" stroke="#1C1917" stroke-width="1"/>
+                    <!-- 底部止水閥門機構 -->
+                    <rect x="76" y="82" width="68" height="10" stroke="#1C1917" stroke-width="1.5"/>
+                    <circle cx="110" cy="87" r="3" fill="#8C4A2F"/>
+                    <!-- 馬克杯 -->
+                    <path d="M78 92 L142 92 L138 140 L82 140 Z" stroke="#1C1917" stroke-width="1.4"/>
+                    <!-- 自動釋放水流 -->
+                    <line x1="110" y1="92" x2="110" y2="128" stroke="#8C4A2F" stroke-width="1.3" stroke-dasharray="3 2"/>
+                    <text x="16" y="89" font-family="IBM Plex Mono" font-size="8" fill="#8C4A2F">VALVE</text>
+                    <text x="14" y="48" font-family="IBM Plex Mono" font-size="8" fill="#6A625A">240ml</text>
+                </svg>`,
+
+            'cold-brew': `
+                <svg viewBox="0 0 220 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <line x1="110" y1="8" x2="110" y2="152" stroke="#D5CEC2" stroke-width="0.8" stroke-dasharray="3 3"/>
+                    <!-- 瓶蓋與玻璃瓶 -->
+                    <rect x="92" y="16" width="36" height="12" stroke="#1C1917" stroke-width="1.4"/>
+                    <path d="M96 28 L124 28 L124 44 L142 62 L142 138 L78 138 L78 62 L96 44 Z" stroke="#1C1917" stroke-width="1.4"/>
+                    <!-- 內部濾網芯筒 -->
+                    <rect x="96" y="38" width="28" height="82" fill="#EDE8DE" stroke="#1C1917" stroke-width="1.1" stroke-dasharray="3 2"/>
+                    <!-- 水位 -->
+                    <line x1="80" y1="68" x2="140" y2="68" stroke="#8C4A2F" stroke-width="1.2"/>
+                    <!-- 冰塊線框 -->
+                    <rect x="82" y="92" width="12" height="12" stroke="#1C1917" stroke-width="1" transform="rotate(12 88 98)"/>
+                    <rect x="126" y="110" width="11" height="11" stroke="#1C1917" stroke-width="1" transform="rotate(-15 131 115)"/>
+                    <text x="18" y="72" font-family="IBM Plex Mono" font-size="8" fill="#8C4A2F">4°C COLD</text>
+                    <text x="150" y="128" font-family="IBM Plex Mono" font-size="8" fill="#6A625A">10-14 HR</text>
+                </svg>`
+        };
+
+        /* =========================================================
+           2. 單線說明書風步驟圖解 SVG (Minimal Technical Step Diagrams)
+        ========================================================= */
+        function createTechStepSvg(type, note) {
+            const frame = `<rect x="1" y="1" width="118" height="118" fill="#F4F1EA" stroke="none"/>`;
+            const label = note ? `<text x="10" y="18" font-family="IBM Plex Mono" font-size="8" fill="#8C4A2F">${note}</text>` : '';
+            const scenes = {
+                'tear': `<rect x="34" y="32" width="52" height="66" stroke="#1C1917" stroke-width="1.3"/>
+                         <line x1="34" y1="46" x2="86" y2="46" stroke="#8C4A2F" stroke-width="1.2" stroke-dasharray="3 2"/>
+                         <path d="M74 38 L94 28" stroke="#8C4A2F" stroke-width="1.2"/>`,
+                'hang': `<path d="M32 54 L88 54 L84 102 L36 102 Z" stroke="#1C1917" stroke-width="1.3"/>
+                         <path d="M32 54 L22 54 L22 70 L33 70 M88 54 L98 54 L98 70 L87 70" stroke="#1C1917" stroke-width="1.2"/>
+                         <path d="M40 42 L80 42 L76 80 L44 80 Z" fill="#EDE8DE" stroke="#1C1917" stroke-width="1.2"/>`,
+                'bloom': `<path d="M30 46 L90 46 L72 94 L48 94 Z" stroke="#1C1917" stroke-width="1.3"/>
+                          <path d="M42 68 Q60 56 78 68 L72 92 L48 92 Z" fill="#EDE8DE" stroke="#1C1917" stroke-width="1"/>
+                          <path d="M84 22 C66 26 60 36 60 54" stroke="#8C4A2F" stroke-width="1.3" stroke-dasharray="3 2"/>
+                          <circle cx="52" cy="58" r="2.5" stroke="#8C4A2F" stroke-width="1"/>
+                          <circle cx="68" cy="56" r="2" stroke="#8C4A2F" stroke-width="1"/>`,
+                'spiral': `<circle cx="60" cy="64" r="32" stroke="#1C1917" stroke-width="1.3"/>
+                           <path d="M60 64 m-5 0 a5 5 0 1 0 10 0 a11 11 0 1 0 -22 0 a17 17 0 1 0 34 0" stroke="#8C4A2F" stroke-width="1.3" stroke-dasharray="3 2"/>
+                           <circle cx="60" cy="64" r="2" fill="#1C1917"/>`,
+                'lift': `<path d="M34 66 L86 66 L82 104 L38 104 Z" stroke="#1C1917" stroke-width="1.3"/>
+                         <path d="M44 36 L76 36 L72 58 L48 58 Z" fill="#EDE8DE" stroke="#1C1917" stroke-width="1.2"/>
+                         <path d="M60 28 L60 12 M55 18 L60 12 L65 18" stroke="#8C4A2F" stroke-width="1.3"/>`,
+                'pour': `<path d="M32 46 L84 46 L80 102 L36 102 Z" stroke="#1C1917" stroke-width="1.3"/>
+                         <line x1="34" y1="68" x2="82" y2="68" stroke="#8C4A2F" stroke-width="1.1"/>
+                         <path d="M98 22 C78 24 62 36 58 64" stroke="#8C4A2F" stroke-width="1.3" stroke-dasharray="3 2"/>`,
+                'steep': `<path d="M34 42 L86 42 L82 102 L38 102 Z" stroke="#1C1917" stroke-width="1.3"/>
+                          <line x1="36" y1="58" x2="84" y2="58" stroke="#8C4A2F" stroke-width="1"/>
+                          <rect x="46" y="64" width="28" height="30" fill="#EDE8DE" stroke="#1C1917" stroke-width="1.2"/>
+                          <path d="M60 24 L60 52 M56 46 L60 52 L64 46" stroke="#8C4A2F" stroke-width="1.2"/>`,
+                'wait': `<path d="M34 50 L86 50 L82 102 L38 102 Z" stroke="#1C1917" stroke-width="1.3"/>
+                         <line x1="28" y1="46" x2="92" y2="46" stroke="#1C1917" stroke-width="2"/>
+                         <circle cx="60" cy="76" r="14" stroke="#8C4A2F" stroke-width="1.2"/>
+                         <path d="M60 76 L60 66 M60 76 L67 79" stroke="#1C1917" stroke-width="1.2"/>`,
+                'rinse': `<path d="M28 40 L92 40 L68 90 L52 90 Z" stroke="#1C1917" stroke-width="1.3"/>
+                          <path d="M54 24 L46 58 M66 24 L74 58" stroke="#8C4A2F" stroke-width="1.2" stroke-dasharray="3 2"/>`,
+                'dose': `<path d="M28 42 L92 42 L72 92 L48 92 Z" stroke="#1C1917" stroke-width="1.3"/>
+                         <path d="M40 70 L80 70 L72 92 L48 92 Z" fill="#EDE8DE" stroke="#1C1917" stroke-width="1"/>
+                         <line x1="42" y1="64" x2="78" y2="64" stroke="#8C4A2F" stroke-width="1.1"/>`,
+                'stir': `<path d="M34 46 L86 46 L82 102 L38 102 Z" stroke="#1C1917" stroke-width="1.3"/>
+                         <line x1="78" y1="22" x2="54" y2="84" stroke="#1C1917" stroke-width="1.6"/>
+                         <path d="M42 58 A18 6 0 0 1 78 58" stroke="#8C4A2F" stroke-width="1.2" stroke-dasharray="2 2"/>`,
+                'press': `<rect x="40" y="40" width="40" height="60" stroke="#1C1917" stroke-width="1.3"/>
+                          <line x1="60" y1="18" x2="60" y2="70" stroke="#1C1917" stroke-width="1.5"/>
+                          <line x1="42" y1="70" x2="78" y2="70" stroke="#1C1917" stroke-width="2"/>
+                          <path d="M90 36 L90 68 M86 62 L90 68 L94 62" stroke="#8C4A2F" stroke-width="1.3"/>`,
+                'valve': `<path d="M36 46 L84 46 L92 100 L28 100 Z" stroke="#1C1917" stroke-width="1.3"/>
+                          <circle cx="76" cy="64" r="4.5" stroke="#8C4A2F" stroke-width="1.4"/>
+                          <line x1="22" y1="74" x2="98" y2="74" stroke="#8C4A2F" stroke-width="1.1" stroke-dasharray="3 2"/>`,
+                'heat': `<path d="M40 32 L80 32 L72 58 L48 58 Z M48 58 L72 58 L80 84 L40 84 Z" stroke="#1C1917" stroke-width="1.3"/>
+                         <path d="M44 102 L52 90 L60 102 L68 90 L76 102" stroke="#8C4A2F" stroke-width="1.3"/>`,
+                'tamp': `<path d="M32 68 L88 68 L84 96 L36 96 Z" stroke="#1C1917" stroke-width="1.3"/>
+                         <rect x="36" y="72" width="48" height="10" fill="#EDE8DE" stroke="#1C1917" stroke-width="1"/>
+                         <path d="M42 66 L78 66 L78 58 L42 58 Z M54 58 L54 36 L66 36 L66 58" stroke="#1C1917" stroke-width="1.3"/>
+                         <path d="M60 14 L60 30 M56 24 L60 30 L64 24" stroke="#8C4A2F" stroke-width="1.3"/>`,
+                'pull': `<rect x="34" y="28" width="52" height="18" fill="#EDE8DE" stroke="#1C1917" stroke-width="1.3"/>
+                         <line x1="52" y1="46" x2="52" y2="76" stroke="#8C4A2F" stroke-width="1.4"/>
+                         <line x1="68" y1="46" x2="68" y2="76" stroke="#8C4A2F" stroke-width="1.4"/>
+                         <path d="M38 72 L82 72 L78 100 L42 100 Z" stroke="#1C1917" stroke-width="1.3"/>`,
+                'cold': `<rect x="34" y="24" width="52" height="78" stroke="#1C1917" stroke-width="1.3"/>
+                         <line x1="34" y1="54" x2="86" y2="54" stroke="#1C1917" stroke-width="1.2"/>
+                         <path d="M54 78 L66 78 M60 72 L60 84" stroke="#8C4A2F" stroke-width="1.2"/>`,
+                'cup': `<path d="M34 58 L86 58 L82 102 L38 102 Z" stroke="#1C1917" stroke-width="1.3"/>
+                        <path d="M86 68 C98 68 98 92 84 92" stroke="#1C1917" stroke-width="1.2"/>
+                        <line x1="37" y1="74" x2="83" y2="74" stroke="#8C4A2F" stroke-width="1.1"/>`
+            };
+            return `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none">${frame}${scenes[type] || scenes.cup}${label}</svg>`;
         }
 
-        // 播放一組和弦旋律 (C大調 / A小調柔和琶音)
-        const chordNotes = [
-            [261.63, 329.63, 392.00], // C
-            [220.00, 261.63, 329.63], // Am
-            [349.23, 440.00, 523.25], // F
-            [392.00, 493.88, 587.33]  // G
+        /* =========================================================
+           3. 研磨度刻度資料 (6 段單色墨點陣)
+        ========================================================= */
+        const grindData = [
+            { code: 'G1', name: '極細研磨', mm: '0.2–0.3 mm', ref: '義式咖啡機', r: 0.9, n: 45 },
+            { code: 'G2', name: '細研磨', mm: '0.3–0.5 mm', ref: '摩卡壺', r: 1.5, n: 34 },
+            { code: 'G3', name: '中細研磨', mm: '0.5–0.7 mm', ref: '愛樂壓', r: 2.1, n: 24 },
+            { code: 'G4', name: '中研磨', mm: '0.7–0.85 mm', ref: '手沖・濾掛・聰明', r: 2.8, n: 18 },
+            { code: 'G5', name: '中粗研磨', mm: '0.85–1.0 mm', ref: '浸泡包', r: 3.5, n: 13 },
+            { code: 'G6', name: '粗研磨', mm: '1.0–1.2 mm', ref: '法壓壺・冷萃', r: 4.3, n: 9 }
         ];
-        let noteStep = 0;
 
-        function playSynthChordLoop() {
-            if (!isPlaying || !audioCtx) return;
-
-            const chords = chordNotes[Math.floor(noteStep / 4) % chordNotes.length];
-            const freq = chords[noteStep % chords.length];
-            noteStep++;
-
-            try {
-                // 建立雙振盪器創造溫暖的合成音色
-                const osc1 = audioCtx.createOscillator();
-                const osc2 = audioCtx.createOscillator();
-                const gainNode = audioCtx.createGain();
-
-                osc1.type = 'sine';
-                osc2.type = 'triangle';
-                osc1.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                osc2.frequency.setValueAtTime(freq * 1.005, audioCtx.currentTime); // 微幅detune增添空間感
-
-                // 貝斯低音烘托
-                const bassOsc = audioCtx.createOscillator();
-                const bassGain = audioCtx.createGain();
-                bassOsc.type = 'sine';
-                bassOsc.frequency.setValueAtTime(chords[0] / 2, audioCtx.currentTime);
-                bassGain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-                bassGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
-                bassOsc.connect(bassGain);
-                bassGain.connect(masterGain);
-                bassOsc.start();
-                bassOsc.stop(audioCtx.currentTime + 0.8);
-
-                // 旋律包絡線 (Envelope)
-                gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.9);
-
-                osc1.connect(gainNode);
-                osc2.connect(gainNode);
-                gainNode.connect(masterGain);
-
-                osc1.start();
-                osc2.start();
-                osc1.stop(audioCtx.currentTime + 0.9);
-                osc2.stop(audioCtx.currentTime + 0.9);
-            } catch (e) {
-                console.error(e);
+        function buildGrindDotSvg(r, n) {
+            let dots = '';
+            for (let i = 0; i < n; i++) {
+                const a = i * 2.39996;
+                const rad = Math.sqrt(i / n) * 20;
+                const x = (28 + Math.cos(a) * rad).toFixed(1);
+                const y = (28 + Math.sin(a) * rad).toFixed(1);
+                dots += `<circle cx="${x}" cy="${y}" r="${r}" fill="#1C1917"/>`;
             }
+            return `<svg viewBox="0 0 56 56" class="w-12 h-12" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="28" cy="28" r="26" fill="none" stroke="#D5CEC2" stroke-width="1"/>
+                ${dots}
+            </svg>`;
         }
 
-        // 音樂資料庫
-        let musicLibrary = [
+        /* =========================================================
+           4. 9 種沖煮方式完整資料
+        ========================================================= */
+        const brewList = [
             {
-                id: 1,
-                title: "Midnight Tokyo Synth",
-                genre: "Lofi Synth Ambient",
-                duration: "3:00",
-                createdAt: "10 分鐘前",
-                cover: "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&q=80&w=300",
-                liked: true,
-                lyrics: "[Verse]\n深夜的東京雨滴落下\nWeb Audio 正在即時演奏\n\n[Chorus]\n享受純粹的 AI 數位旋律"
+                id: 'drip-bag', num: '01', name: '濾掛式咖啡包', english: 'Drip Bag Coffee',
+                cat: '濾泡式', diff: 'SIMPLE', ratio: '1 : 15', ratioNum: 15, dose: 10,
+                temp: '88–92°C', grind: '中研磨（預磨）', time: '02:00–02:30', refSec: '02:15',
+                desc: '免去繁雜器具的最簡潔濾泡萃取法。透過穩定的細水柱與適當杯型高度，即使在辦公室或旅途中，也能重現手沖般的乾淨層次。',
+                equip: ['濾掛式咖啡包 1 包', '高瘦型馬克杯（避免濾袋泡水）', '熱水壺'],
+                steps: [
+                    { title: '撕開濾袋上緣', text: '沿虛線水平撕開，輕抖使咖啡粉均勻沉降於袋底。', svg: 'tear', note: 'PREP' },
+                    { title: '雙耳固定於杯緣', text: '向外拉開兩側紙掛耳，平穩卡入高瘦型馬克杯杯口。', svg: 'hang', note: 'MOUNT' },
+                    { title: '少量熱水悶蒸', text: '注入 20–30ml 熱水浸潤粉層，靜置 25 秒釋放二氧化碳與乾香。', svg: 'bloom', note: '00:25' },
+                    { title: '分次畫圓注水', text: '分 2–3 次緩慢注水至總量 150–180ml，水位勿高於濾袋邊緣。', svg: 'spiral', note: '150ml' },
+                    { title: '即時提起瀝乾', text: '總時間接近 2 分 15 秒時，垂直提起濾袋棄置，切勿浸泡。', svg: 'lift', note: 'FINISH' }
+                ],
+                tips: ['濾袋底部若長時間浸泡在咖啡液中，容易釋出木質澀味與雜味。', '如無細口壺，可將一般熱水壺靠近濾袋緩慢倒出細水流。']
             },
             {
-                id: 2,
-                title: "Cyber Neon Wave",
-                genre: "Cyberpunk Bass Wave",
-                duration: "2:45",
-                createdAt: "1 小時前",
-                cover: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&q=80&w=300",
-                liked: false,
-                lyrics: "[Intro]\nSystem audio online...\n\n[Verse]\n奔馳在數位邊境的高架橋"
+                id: 'steep-bag', num: '02', name: '浸泡式咖啡包', english: 'Steeping Coffee Bag',
+                cat: '浸泡式', diff: 'SIMPLE', ratio: '1 : 16', ratioNum: 16, dose: 10,
+                temp: '90–94°C', grind: '中粗研磨（預磨）', time: '03:00–05:00', refSec: '04:00',
+                desc: '以全浸泡方式萃取，操作直覺如泡茶，幾乎不受注水技巧影響。成品醇厚度較濾掛式更高，口感圓潤滑順。',
+                equip: ['浸泡式咖啡包 1 包', '馬克杯與杯蓋', '飲用熱水（或冷水）'],
+                steps: [
+                    { title: '注入熱水至杯中', text: '將咖啡包置入杯內，沿杯壁穩定倒入 160ml 熱水。', svg: 'pour', note: '160ml' },
+                    { title: '壓入水中充分浸濕', text: '以湯匙輕壓袋體數下，確保內部咖啡粉無乾粉結塊。', svg: 'steep', note: 'WET' },
+                    { title: '加蓋靜置浸泡', text: '蓋上杯蓋維持水溫，靜置浸泡 3–5 分鐘依濃度喜好微調。', svg: 'wait', note: '04:00' },
+                    { title: '提拉取出享用', text: '輕微晃動提拉 3 次後取出咖啡包，勿用力擠壓濾袋。', svg: 'cup', note: 'SERVE' }
+                ],
+                tips: ['用力擠壓咖啡包會將苦澀細粉擠入杯中，影響尾韻乾淨度。', '改用常溫冷水冷藏 10 小時，即為滑順低酸的簡易冷泡咖啡。']
+            },
+            {
+                id: 'pour-over', num: '03', name: '手沖 V60', english: 'Pour Over V60',
+                cat: '濾泡式', diff: 'INTERMEDIATE', ratio: '1 : 15', ratioNum: 15, dose: 15,
+                temp: '88–93°C', grind: '中研磨（0.75 mm）', time: '02:30–03:00', refSec: '02:45',
+                desc: '透過 60 度錐形濾杯與螺旋肋條設計，讓水流與氣體順暢排出。能最大程度呈現單品咖啡的產區風土、花果香氣與酸甜層次。',
+                equip: ['V60 錐形濾杯與濾紙', '玻璃分享壺', '細口手沖壺', '電子秤（含計時）', '磨豆機'],
+                steps: [
+                    { title: '摺紙潤濕並溫壺', text: '沿接縫折好濾紙貼合濾杯，熱水淋濕去紙味並溫熱下壺，倒掉溫壺水。', svg: 'rinse', note: 'RINSE' },
+                    { title: '落粉整平歸零', text: '倒入 15g 中研磨咖啡粉，輕拍濾杯側壁整平粉層，電子秤歸零。', svg: 'dose', note: '15.0g' },
+                    { title: '悶蒸 30 秒', text: '計時開始，以中心向外畫小圈注入 30g 熱水，靜置悶蒸 30–40 秒。', svg: 'bloom', note: '00:30' },
+                    { title: '同心圓分段注水', text: '維持細長穩定水柱，由內而外繞圈注水至 225g（避免直沖濾紙）。', svg: 'spiral', note: '225ml' },
+                    { title: '移開濾杯搖勻', text: '待液面完全滴落立即移開濾杯，輕晃分享壺使上下濃度均勻。', svg: 'cup', note: '02:45' }
+                ],
+                tips: ['淺焙豆建議 91–93°C 激發香氣；中深焙豆建議降至 86–89°C 避免焦苦。', '若萃取時間超過 3 分半且口感苦澀，代表研磨度過細或水位過高。']
+            },
+            {
+                id: 'french-press', num: '04', name: '法壓壺', english: 'French Press',
+                cat: '浸泡式', diff: 'SIMPLE', ratio: '1 : 15', ratioNum: 15, dose: 20,
+                temp: '92–95°C', grind: '粗研磨（1.1 mm）', time: '04:00', refSec: '04:00',
+                desc: '經典的全浸泡金屬濾網器具。因為不使用濾紙，咖啡豆中珍貴的天然油脂完整保留，造就厚實飽滿的奶油般口感。',
+                equip: ['法壓壺', '磨豆機', '熱水壺', '長柄湯匙', '電子秤'],
+                steps: [
+                    { title: '溫壺落粗粉', text: '熱水溫熱玻璃壺身後倒空，秤入 20g 粗研磨咖啡粉。', svg: 'dose', note: '20.0g' },
+                    { title: '一次注滿熱水', text: '一次穩定倒入 300ml 熱水，確保所有粉粒皆被充分浸濕。', svg: 'pour', note: '300ml' },
+                    { title: '加蓋靜置 4 分鐘', text: '蓋上壺蓋（壓桿保持在最上方），靜置浸泡 4 分鐘。', svg: 'wait', note: '04:00' },
+                    { title: '破渣攪拌撇泡', text: '開蓋以湯匙輕攪表面粉層（破渣），並撈除浮於上方的泡沫。', svg: 'stir', note: 'BREAK' },
+                    { title: '緩壓濾網並全數倒出', text: '垂直緩慢下壓濾網到底，立刻全部倒出以免持續浸泡過萃。', svg: 'press', note: 'PRESS' }
+                ],
+                tips: ['務必使用粗研磨；若研磨太細，金屬網無法攔截細粉，尾段會變得混濁。', '倒出時留最後約 10ml 在壺底，能減少極細沉澱物進入杯中。']
+            },
+            {
+                id: 'moka-pot', num: '05', name: '摩卡壺', english: 'Moka Pot',
+                cat: '加壓萃取', diff: 'INTERMEDIATE', ratio: '1 : 8', ratioNum: 8, dose: 18,
+                temp: '下壺加溫水 ~70°C', grind: '細研磨（0.4 mm）', time: '04:00–05:00', refSec: '04:30',
+                desc: '義大利家庭必備的爐火蒸氣加壓壺，利用約 1.5–2 bar 壓力將熱水推過粉餅，萃取出焦糖香濃郁的類濃縮咖啡，極適合搭配牛奶。',
+                equip: ['摩卡壺', '瓦斯爐或電陶爐', '磨豆機', '防燙布/手套'],
+                steps: [
+                    { title: '下壺注水至閥下', text: '注入溫熱水至下壺，水面絕對不可超過黃銅安全洩壓閥下緣。', svg: 'valve', note: 'MAX' },
+                    { title: '填粉整平不壓緊', text: '將細研磨咖啡粉填滿粉槽並以刮平，切勿用力填壓阻礙通氣。', svg: 'dose', note: 'NO TAMP' },
+                    { title: '旋緊並中小火加熱', text: '墊布旋緊上下壺，置於爐火上以中小火加熱，建議掀蓋觀察。', svg: 'heat', note: 'LOW HEAT' },
+                    { title: '見淡黃泡沫即離火', text: '咖啡液穩定湧出轉淡金黃並發出氣泡聲時，立即離火並倒出。', svg: 'cup', note: 'OFF' }
+                ],
+                tips: ['下壺直接加溫水可大幅縮短加熱時間，避免粉餅在水沸騰前被金屬烘焦。', '鋁製摩卡壺清洗時僅用清水沖洗，勿使用清潔劑破壞內部養成的油脂膜。']
+            },
+            {
+                id: 'espresso', num: '06', name: '義式咖啡機', english: 'Espresso Machine',
+                cat: '加壓萃取', diff: 'ADVANCED', ratio: '1 : 2', ratioNum: 2, dose: 18,
+                temp: '90–93°C (9 bar)', grind: '極細研磨（0.25 mm）', time: '00:25–00:30', refSec: '00:28',
+                desc: '以 9 bar 高壓熱水快速穿透極細研磨且緊實的粉餅，於半分鐘內萃取出表面覆蓋金黃 Crema 油脂的高濃度液體，為所有義式飲品的靈魂。',
+                equip: ['義式咖啡機', '義式專用磨豆機', '填壓器 (Tamper)', '電子秤'],
+                steps: [
+                    { title: '擦乾濾杯並落粉', text: '卸下手柄擦乾濾杯，落入 18g 極細研磨咖啡粉並水平佈粉。', svg: 'dose', note: '18.0g' },
+                    { title: '垂直穩定填壓', text: '使用填壓器垂直施力約 15kg，將粉餅壓實且確保表面水平無傾斜。', svg: 'tamp', note: '15 kg' },
+                    { title: '扣上手柄啟動萃取', text: '沖煮頭放水 2 秒後扣緊手柄，啟動萃取並觀察液流呈老鼠尾狀順滑流出。', svg: 'pull', note: '9 BAR' },
+                    { title: '萃出 36g 濃縮液', text: '於 25–30 秒內精準停止於 36g 液重，即時飲用或融合蒸氣奶泡。', svg: 'cup', note: '36.0g' }
+                ],
+                tips: ['流速過快像水柱代表磨太粗；滴不出來代表磨太細或填壓過重。', '每次萃取完畢立即敲渣並放水沖洗分水網，保持機器風味純淨。']
+            },
+            {
+                id: 'aeropress', num: '07', name: '愛樂壓', english: 'AeroPress',
+                cat: '加壓萃取', diff: 'SIMPLE', ratio: '1 : 14', ratioNum: 14, dose: 16,
+                temp: '85–90°C', grind: '中細研磨（0.6 mm）', time: '01:30–02:00', refSec: '01:45',
+                desc: '結合「浸泡萃取」的容錯率與「手動氣壓過濾」的乾淨度，便攜耐摔且變化極多，是近年世界咖啡比賽備受喜愛的實驗性器具。',
+                equip: ['愛樂壓本體', '專用圓形濾紙', '攪拌棒', '堅固馬克杯'],
+                steps: [
+                    { title: '潤濕濾紙並落粉', text: '將濾紙置入濾蓋沖濕旋緊，架於堅固馬克杯上並倒入 16g 中細粉。', svg: 'rinse', note: '16.0g' },
+                    { title: '注水並充分攪拌', text: '倒入 220ml 熱水（85–88°C），以攪拌棒輕柔前後攪拌約 10 秒。', svg: 'stir', note: 'STIR' },
+                    { title: '插活塞靜置浸泡', text: '裝上活塞並微往上拉製造真空防滴漏，靜置浸泡約 1 分鐘。', svg: 'wait', note: '01:00' },
+                    { title: '穩定下壓 25 秒', text: '雙手垂直均勻下壓，聽到排氣「嘶」聲即停止，避免壓出雜味。', svg: 'press', note: 'PRESS' }
+                ],
+                tips: ['請務必使用結構堅固的馬克杯承接，下壓時避免身體過度傾斜。', '想完全杜絕滴漏，可嘗試將筒身倒置的「反壓法 (Inverted Method)」。']
+            },
+            {
+                id: 'clever-dripper', num: '08', name: '聰明濾杯', english: 'Clever Dripper',
+                cat: '浸泡式', diff: 'SIMPLE', ratio: '1 : 15', ratioNum: 15, dose: 16,
+                temp: '90–93°C', grind: '中研磨（0.75 mm）', time: '03:00', refSec: '03:00',
+                desc: '巧妙融合法壓壺的「簡單濃郁」與手沖濾紙的「清澈乾淨」。底部設有專利止水閥門，放上杯子才會自動開啟過濾，幾乎零失敗率。',
+                equip: ['聰明濾杯', '梯形濾紙 (102/103)', '馬克杯或分享壺', '湯匙'],
+                steps: [
+                    { title: '濾紙潤濕與落粉', text: '平置於桌面（閥門關閉），潤濕梯形濾紙後倒入 16g 中研磨粉。', svg: 'rinse', note: 'CLOSED' },
+                    { title: '一次注滿並輕拌', text: '直接注入 240ml 熱水，以湯匙輕拌 3 下確保粉層均勻浸濕。', svg: 'stir', note: '240ml' },
+                    { title: '蓋蓋靜置 2 分鐘', text: '蓋上附屬上蓋保持溫度，靜置浸泡 2 分鐘，無需任何控水技巧。', svg: 'wait', note: '02:00' },
+                    { title: '放上杯子自動濾出', text: '移置馬克杯上方觸發閥門釋放咖啡液，約 45–60 秒濾完即完成。', svg: 'cup', note: 'OPEN' }
+                ],
+                tips: ['採用「先注水、後倒粉」的順序，能大幅降低濾紙被極細粉堵塞的機率。', '完全不需購買昂貴的細口手沖壺，一般快煮壺也能穩定沖煮。']
+            },
+            {
+                id: 'cold-brew', num: '09', name: '冰滴 / 冷萃', english: 'Cold Brew',
+                cat: '冷萃', diff: 'SIMPLE', ratio: '1 : 10', ratioNum: 10, dose: 40,
+                temp: '常溫冷水 / 冷藏 4°C', grind: '粗研磨（1.1 mm）', time: '10–14 小時', refSec: '12:00',
+                desc: '以低溫冷水長時間浸泡萃取，大幅降低刺激性的酸質與苦澀，呈現如絲綢般圓潤、帶著微醺酒香與堅果甜感的消暑冰咖啡。',
+                equip: ['冷萃壺（或密封玻璃瓶）', '濾網或濾紙', '磨豆機', '飲用過濾冷水'],
+                steps: [
+                    { title: '填入粗研磨咖啡粉', text: '將 40g 粗研磨咖啡粉裝入冷萃濾網芯筒內（或直接置入密封瓶）。', svg: 'dose', note: '40.0g' },
+                    { title: '注入冷水充分浸潤', text: '倒入 400ml 常溫過濾冷水（1:10 濃縮比例），輕晃確認無結塊。', svg: 'pour', note: '400ml' },
+                    { title: '冰箱冷藏浸泡', text: '旋緊瓶蓋置入冰箱冷藏，靜置萃取 10 至 14 小時。', svg: 'cold', note: '12 HRS' },
+                    { title: '過濾加冰享用', text: '取出濾網或經濾紙過濾，依個人喜好加入大量冰塊、冷水或鮮奶。', svg: 'cup', note: 'ON ICE' }
+                ],
+                tips: ['1:10 冷萃液濃度較高，直接加冰塊融化稀釋後口感最為平衡。', '過濾後的冷萃液密封冷藏可保存 3–5 天，風味反而更為圓潤融合。']
             }
         ];
 
-        function showCustomModal(title, desc) {
-            document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-desc').innerText = desc;
-            document.getElementById('custom-modal').classList.remove('hidden');
+        // 狀態
+        let currentCat = 'all';
+        let query = '';
+        let activeMethod = null;
+        let timerId = null;
+        let elapsedMs = 0;
+        let lastTick = 0;
+
+        // DOM
+        const indexGrid = document.getElementById('indexGrid');
+        const emptyNotice = document.getElementById('emptyNotice');
+        const countDisplay = document.getElementById('countDisplay');
+        const searchInput = document.getElementById('searchInput');
+        const filterTabs = document.querySelectorAll('.filter-tab');
+
+        const detailOverlay = document.getElementById('detailOverlay');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+        const lightbox = document.getElementById('lightbox');
+        const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+        const calcCoffeeInput = document.getElementById('calcCoffeeInput');
+        const calcWaterInput = document.getElementById('calcWaterInput');
+        const calcRatioLabel = document.getElementById('calcRatioLabel');
+        const calcBloomHint = document.getElementById('calcBloomHint');
+        const calcCupsHint = document.getElementById('calcCupsHint');
+
+        const timerClock = document.getElementById('timerClock');
+        const timerPhase = document.getElementById('timerPhase');
+        const timerToggleBtn = document.getElementById('timerToggleBtn');
+        const timerResetBtn = document.getElementById('timerResetBtn');
+
+        function init() {
+            renderGrindScale();
+            renderIndexGrid();
+            bindEvents();
         }
 
-        function closeCustomModal() {
-            document.getElementById('custom-modal').classList.add('hidden');
+        function renderGrindScale() {
+            const el = document.getElementById('grindScaleGrid');
+            el.innerHTML = grindData.map(g => `
+                <div class="p-4 flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between font-mono text-[10px] text-ink-muted">
+                        <span class="text-terracotta font-semibold">${g.code}</span>
+                        <span>${g.mm}</span>
+                    </div>
+                    <div class="flex justify-center py-1">${buildGrindDotSvg(g.r, g.n)}</div>
+                    <div>
+                        <div class="font-serif text-sm font-bold text-ink">${g.name}</div>
+                        <div class="text-[11px] text-ink-muted mt-0.5">${g.ref}</div>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            const targetTab = document.getElementById(`tab-${tabName}`);
-            if (targetTab) targetTab.classList.remove('hidden');
-
-            document.querySelectorAll('.sidebar-btn').forEach(btn => {
-                btn.className = "sidebar-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl transition text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50";
+        function renderIndexGrid() {
+            const list = brewList.filter(m => {
+                const matchCat = currentCat === 'all' || m.cat === currentCat;
+                const q = query.trim().toLowerCase();
+                const matchQ = !q || m.name.toLowerCase().includes(q) || m.english.toLowerCase().includes(q) || m.cat.toLowerCase().includes(q);
+                return matchCat && matchQ;
             });
-            const activeBtn = document.getElementById(`nav-${tabName}`);
-            if(activeBtn) {
-                activeBtn.className = "sidebar-btn w-full flex items-center space-x-3 px-3.5 py-3 rounded-xl transition text-purple-400 bg-purple-500/10 border border-purple-500/20";
-            }
 
-            if(tabName === 'library') renderLibrary();
-            if(tabName === 'likes') renderLikes();
-            if(tabName === 'explore') renderExplore();
-        }
+            countDisplay.textContent = `SHOWING ${String(list.length).padStart(2, '0')} / 09`;
 
-        function toggleCustomMode() {
-            const isChecked = document.getElementById('custom-mode-toggle').checked;
-            const lyricSection = document.getElementById('custom-lyrics-section');
-            if(isChecked) lyricSection.classList.remove('hidden');
-            else lyricSection.classList.add('hidden');
-        }
-
-        function appendGenre(text) {
-            const promptInput = document.getElementById('prompt-input');
-            promptInput.value = promptInput.value ? promptInput.value + ", " + text : text;
-        }
-
-        function fillRandomPrompt() {
-            const prompts = [
-                "Cozy lofi synth ambient, warm chords, relaxing study atmosphere",
-                "Cinematic orchestral strings with epic mood and digital resonance",
-                "Cyberpunk bass wave with heavy rhythmic synthesizer beats"
-            ];
-            document.getElementById('prompt-input').value = prompts[Math.floor(Math.random() * prompts.length)];
-        }
-
-        function generateAiLyrics() {
-            const sample = [
-                "[Verse 1]\n微風吹過無人的街道\n記憶在深夜悄悄發酵\n\n[Chorus]\n就讓 Web Audio 帶走所有煩惱",
-                "[Verse 1]\n時針滴答滴劃過寂寞\n霓虹燈光映出你的輪廓"
-            ];
-            document.getElementById('lyrics-input').value = sample[Math.floor(Math.random() * sample.length)];
-        }
-
-        function startGeneration() {
-            const prompt = document.getElementById('prompt-input').value.trim();
-            if(!prompt) {
-                showCustomModal('提醒', '請先輸入音樂風格與提示詞！');
+            if (list.length === 0) {
+                indexGrid.innerHTML = '';
+                emptyNotice.classList.remove('hidden');
                 return;
             }
+            emptyNotice.classList.add('hidden');
 
-            const loader = document.getElementById('generation-loader');
-            loader.classList.remove('hidden');
-            loader.scrollIntoView({ behavior: 'smooth' });
-
-            const progressBar = document.getElementById('loader-progress');
-            const loaderTitle = document.getElementById('loader-title');
-            const loaderDesc = document.getElementById('loader-desc');
-
-            progressBar.style.width = '20%';
-            loaderTitle.innerText = "正在分析提示詞與合成參數...";
-
-            setTimeout(() => {
-                progressBar.style.width = '70%';
-                loaderTitle.innerText = "建構 Web Audio 合成音色...";
-            }, 1200);
-
-            setTimeout(() => {
-                progressBar.style.width = '100%';
-                loaderTitle.innerText = "音樂生成完畢！";
-
-                const newSong = {
-                    id: Date.now(),
-                    title: prompt.length > 25 ? prompt.substring(0, 25) + "..." : prompt,
-                    genre: "AI Synth Custom",
-                    duration: "3:00",
-                    createdAt: "剛剛",
-                    cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&q=80&w=300",
-                    liked: false,
-                    lyrics: document.getElementById('lyrics-input').value || "[Instrumental Synth]"
-                };
-                musicLibrary.unshift(newSong);
-
-                setTimeout(() => {
-                    loader.classList.add('hidden');
-                    switchTab('library');
-                    playSong(newSong.id);
-                }, 800);
-            }, 2500);
-        }
-
-        function renderLibrary() {
-            const container = document.getElementById('library-list');
-            if(musicLibrary.length === 0) {
-                container.innerHTML = `<div class="text-center py-12 text-zinc-500">尚無生成的音樂，快去創作中心開始吧！</div>`;
-                return;
-            }
-            container.innerHTML = musicLibrary.map(song => `
-                <div class="bg-cardBg/60 border border-zinc-800/80 hover:border-zinc-700 p-4 rounded-2xl flex items-center justify-between backdrop-blur-md transition group">
-                    <div class="flex items-center space-x-4">
-                        <div class="relative w-14 h-14 rounded-xl overflow-hidden shadow-md flex-shrink-0">
-                            <img src="${song.cover}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="Cover" onerror="this.src='https://placehold.co/120x120/121216/8b5cf6?text=Aura'">
-                            <button onclick="playSong(${song.id})" class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-                                <i class="fa-solid fa-play text-white text-sm"></i>
-                            </button>
+            indexGrid.innerHTML = list.map(m => `
+                <article onclick="openDrawer('${m.id}')" class="index-cell cursor-pointer border-r border-b border-rule p-6 sm:p-7 flex flex-col justify-between min-h-[340px]">
+                    <div>
+                        <div class="flex items-baseline justify-between font-mono text-xs mb-4">
+                            <span class="text-terracotta font-semibold tracking-wider">NO. ${m.num}</span>
+                            <span class="text-ink-muted text-[11px]">${m.cat}</span>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-white text-base">${song.title}</h4>
-                            <div class="flex items-center space-x-3 text-xs text-zinc-400 mt-1">
-                                <span class="bg-purple-500/10 text-purple-300 px-2 py-0.5 rounded border border-purple-500/20">${song.genre}</span>
-                                <span><i class="fa-regular fa-clock mr-1"></i>${song.duration}</span>
-                                <span>${song.createdAt}</span>
-                            </div>
+                        <div class="w-full h-36 mb-5 flex items-center justify-center">
+                            ${techHeroSvgs[m.id] || ''}
                         </div>
+                        <h3 class="font-serif text-xl font-bold text-ink">${m.name}</h3>
+                        <p class="font-display italic text-sm text-ink-muted mb-4">${m.english}</p>
                     </div>
-                    <div class="flex items-center space-x-3">
-                        <button onclick="toggleLike(${song.id})" class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-pink-500 transition">
-                            <i class="${song.liked ? 'fa-solid text-pink-500' : 'fa-regular'} fa-heart"></i>
-                        </button>
-                        <button onclick="playSong(${song.id})" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow-md transition flex items-center space-x-1.5">
-                            <i class="fa-solid fa-play"></i>
-                            <span>播放</span>
-                        </button>
+
+                    <div class="pt-4 border-t border-rule flex items-center justify-between font-mono text-[11px] text-ink-muted">
+                        <div class="flex items-center gap-3">
+                            <span>${m.ratio}</span>
+                            <span>/</span>
+                            <span>${m.time}</span>
+                        </div>
+                        <span class="cell-arrow text-ink font-medium">→</span>
                     </div>
-                </div>
+                </article>
             `).join('');
         }
 
-        function renderLikes() {
-            const container = document.getElementById('likes-list');
-            const likedSongs = musicLibrary.filter(s => s.liked);
-            if(likedSongs.length === 0) {
-                container.innerHTML = `<div class="text-center py-12 text-zinc-500">你還沒有收藏任何音樂。</div>`;
-                return;
-            }
-            container.innerHTML = likedSongs.map(song => `
-                <div class="bg-cardBg/60 border border-zinc-800/80 p-4 rounded-2xl flex items-center justify-between backdrop-blur-md">
-                    <div class="flex items-center space-x-4">
-                        <img src="${song.cover}" class="w-14 h-14 rounded-xl object-cover shadow-md" alt="Cover" onerror="this.src='https://placehold.co/120x120/121216/8b5cf6?text=Aura'">
-                        <div>
-                            <h4 class="font-bold text-white text-base">${song.title}</h4>
-                            <div class="flex items-center space-x-3 text-xs text-zinc-400 mt-1">
-                                <span class="text-purple-300">${song.genre}</span>
-                                <span>${song.duration}</span>
-                            </div>
+        window.openDrawer = function(id) {
+            const m = brewList.find(item => item.id === id);
+            if (!m) return;
+            activeMethod = m;
+
+            document.getElementById('drawerIndex').textContent = m.num;
+            document.getElementById('drawerTitle').textContent = m.name;
+            document.getElementById('drawerEnglish').textContent = m.english;
+            document.getElementById('drawerCategoryTag').textContent = m.cat;
+            document.getElementById('drawerHeroSvg').innerHTML = techHeroSvgs[m.id] || '';
+            document.getElementById('drawerDesc').textContent = m.desc;
+
+            document.getElementById('specRatio').textContent = m.ratio;
+            document.getElementById('specTemp').textContent = m.temp;
+            document.getElementById('specGrind').textContent = m.grind;
+            document.getElementById('specTime').textContent = m.time;
+            document.getElementById('specDiff').textContent = m.diff;
+            document.getElementById('timerRefTarget').textContent = m.refSec;
+
+            document.getElementById('drawerEquipment').innerHTML = m.equip.map(e => `<li>${e}</li>`).join('');
+            document.getElementById('drawerTips').innerHTML = m.tips.map(t => `<li>${t}</li>`).join('');
+
+            document.getElementById('drawerSteps').innerHTML = m.steps.map((s, i) => `
+                <div class="py-5 first:pt-0 flex flex-col sm:flex-row gap-5 items-start">
+                    <button 
+                        type="button"
+                        onclick='openLightbox(${i + 1}, ${JSON.stringify(s).replace(/'/g, "&#39;")})'
+                        class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 border border-rule hover:border-terracotta transition cursor-zoom-in p-1 bg-paper"
+                        title="放大圖解"
+                    >
+                        ${createTechStepSvg(s.svg, s.note)}
+                    </button>
+                    <div class="flex-1">
+                        <div class="flex items-baseline gap-2.5 mb-1.5">
+                            <span class="font-mono text-xs font-semibold text-terracotta">STEP ${String(i + 1).padStart(2, '0')}</span>
+                            <h4 class="font-serif text-base sm:text-lg font-bold text-ink">${s.title}</h4>
                         </div>
-                    </div>
-                    <button onclick="playSong(${song.id})" class="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-semibold">播放</button>
-                </div>
-            `).join('');
-        }
-
-        function renderExplore() {
-            const exploreSongs = [
-                { id: 101, title: "Nebula Synthwave", genre: "Synthwave", duration: "3:10", cover: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=300" },
-                { id: 102, title: "Autumn Coffee Lofi", genre: "Lofi Beats", duration: "2:50", cover: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&q=80&w=300" },
-                { id: 103, title: "Cyber Samurai Beats", genre: "Electro Synth", duration: "3:25", cover: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&q=80&w=300" }
-            ];
-            const container = document.getElementById('explore-grid');
-            container.innerHTML = exploreSongs.map(song => `
-                <div class="bg-cardBg/60 border border-zinc-800/80 rounded-2xl overflow-hidden group hover:border-purple-500/40 transition">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="${song.cover}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Cover" onerror="this.src='https://placehold.co/400x300/121216/8b5cf6?text=Aura'">
-                        <button onclick="playExploreSong('${song.title}', '${song.genre}', '${song.cover}')" class="absolute bottom-4 right-4 w-12 h-12 rounded-full bg-purple-600 text-white flex items-center justify-center shadow-lg shadow-purple-600/50 opacity-0 group-hover:opacity-100 transition transform hover:scale-110">
-                            <i class="fa-solid fa-play"></i>
-                        </button>
-                    </div>
-                    <div class="p-4 space-y-1">
-                        <h4 class="font-bold text-white">${song.title}</h4>
-                        <div class="text-xs text-purple-400 font-medium">${song.genre}</div>
+                        <p class="text-sm text-ink-muted leading-relaxed">${s.text}</p>
                     </div>
                 </div>
             `).join('');
+
+            // 重置粉水比計算器為該器具預設值
+            calcRatioLabel.textContent = m.ratioNum;
+            calcCoffeeInput.value = m.dose;
+            updateWaterFromCoffee();
+
+            resetTimer();
+            detailOverlay.classList.remove('hidden');
+            detailOverlay.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        };
+
+        function closeDrawer() {
+            pauseTimer();
+            closeLightbox();
+            detailOverlay.classList.add('hidden');
+            detailOverlay.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
         }
 
-        function playSong(id) {
-            initAudioContext();
-            const song = musicLibrary.find(s => s.id === id);
-            if(!song) return;
-            currentPlayingId = id;
-            isPlaying = true;
-            currentProgressSec = 0;
+        window.openLightbox = function(num, stepObj) {
+            document.getElementById('lightboxMeta').textContent = `STEP ${String(num).padStart(2, '0')} · ${stepObj.note || 'DIAGRAM'}`;
+            document.getElementById('lightboxSvg').innerHTML = createTechStepSvg(stepObj.svg, stepObj.note);
+            document.getElementById('lightboxTitle').textContent = stepObj.title;
+            document.getElementById('lightboxText').textContent = stepObj.text;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        };
 
-            document.getElementById('player-title').innerText = song.title;
-            document.getElementById('player-genre').innerText = song.genre;
-            document.getElementById('player-img').src = song.cover;
-            
-            const likeIcon = document.getElementById('player-like-icon');
-            likeIcon.className = song.liked ? "fa-solid fa-heart text-pink-500 text-lg" : "fa-regular fa-heart text-lg";
-
-            updatePlayButtonUI();
-            startSynthLoop();
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
         }
 
-        function playExploreSong(title, genre, cover) {
-            initAudioContext();
-            document.getElementById('player-title').innerText = title;
-            document.getElementById('player-genre').innerText = genre;
-            document.getElementById('player-img').src = cover;
-            isPlaying = true;
-            currentProgressSec = 0;
-            updatePlayButtonUI();
-            startSynthLoop();
+        // 雙向粉水比計算
+        function updateWaterFromCoffee() {
+            if (!activeMethod) return;
+            const c = parseFloat(calcCoffeeInput.value) || 0;
+            const w = Math.round(c * activeMethod.ratioNum);
+            calcWaterInput.value = w;
+            updateCalcHints(c, w);
         }
 
-        function togglePlayPause() {
-            initAudioContext();
-            isPlaying = !isPlaying;
-            updatePlayButtonUI();
-            if(isPlaying) {
-                startSynthLoop();
+        function updateCoffeeFromWater() {
+            if (!activeMethod) return;
+            const w = parseFloat(calcWaterInput.value) || 0;
+            const c = Math.round((w / activeMethod.ratioNum) * 10) / 10;
+            calcCoffeeInput.value = c;
+            updateCalcHints(c, w);
+        }
+
+        function updateCalcHints(c, w) {
+            calcBloomHint.textContent = `${Math.round(c * 2)} g`;
+            calcCupsHint.textContent = `${(w / 150).toFixed(1)} cups`;
+        }
+
+        // 職人碼錶邏輯
+        function formatClock(ms) {
+            const totalSec = Math.floor(ms / 1000);
+            const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+            const secs = String(totalSec % 60).padStart(2, '0');
+            const tenths = Math.floor((ms % 1000) / 100);
+            return `${mins}:${secs}.${tenths}`;
+        }
+
+        function getPhaseText(ms) {
+            const s = ms / 1000;
+            if (s === 0) return 'STANDBY';
+            if (s <= 35) return 'BLOOM / PRE-INFUSION';
+            if (s <= 150) return 'MAIN EXTRACTION';
+            return 'STEEP / FINISH CHECK';
+        }
+
+        function toggleTimer() {
+            if (timerId) {
+                pauseTimer();
             } else {
-                if(synthInterval) clearInterval(synthInterval);
+                lastTick = performance.now();
+                timerId = setInterval(() => {
+                    const now = performance.now();
+                    elapsedMs += (now - lastTick);
+                    lastTick = now;
+                    timerClock.textContent = formatClock(elapsedMs);
+                    timerPhase.textContent = getPhaseText(elapsedMs);
+                }, 100);
+                timerToggleBtn.textContent = 'PAUSE';
             }
         }
 
-        function updatePlayButtonUI() {
-            const icon = document.getElementById('play-pause-icon');
-            icon.className = isPlaying ? "fa-solid fa-pause" : "fa-solid fa-play";
+        function pauseTimer() {
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+            }
+            timerToggleBtn.textContent = 'START';
         }
 
-        function startSynthLoop() {
-            if(synthInterval) clearInterval(synthInterval);
-            
-            // 立即彈奏第一下
-            playSynthChordLoop();
+        function resetTimer() {
+            pauseTimer();
+            elapsedMs = 0;
+            timerClock.textContent = '00:00.0';
+            timerPhase.textContent = 'STANDBY';
+        }
 
-            // 每 600ms 自動彈奏下一個音符
-            synthInterval = setInterval(() => {
-                if(isPlaying) {
-                    playSynthChordLoop();
-                    currentProgressSec++;
-                    if(currentProgressSec > totalDurationSec) currentProgressSec = 0;
-                    
-                    const min = Math.floor(currentProgressSec / 60);
-                    const sec = currentProgressSec % 60;
-                    document.getElementById('current-time').innerText = `${min}:${sec < 10 ? '0' : ''}${sec}`;
-                    
-                    const percent = (currentProgressSec / totalDurationSec) * 100;
-                    document.getElementById('song-progress').style.width = `${percent}%`;
+        function bindEvents() {
+            searchInput.addEventListener('input', (e) => {
+                query = e.target.value;
+                renderIndexGrid();
+            });
+
+            filterTabs.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterTabs.forEach(t => {
+                        t.classList.remove('border-terracotta', 'text-ink');
+                        t.classList.add('border-transparent', 'text-ink-muted');
+                    });
+                    btn.classList.remove('border-transparent', 'text-ink-muted');
+                    btn.classList.add('border-terracotta', 'text-ink');
+                    currentCat = btn.dataset.cat;
+                    renderIndexGrid();
+                });
+            });
+
+            calcCoffeeInput.addEventListener('input', updateWaterFromCoffee);
+            calcWaterInput.addEventListener('input', updateCoffeeFromWater);
+
+            timerToggleBtn.addEventListener('click', toggleTimer);
+            timerResetBtn.addEventListener('click', resetTimer);
+
+            closeDrawerBtn.addEventListener('click', closeDrawer);
+            detailOverlay.addEventListener('click', (e) => { if (e.target === detailOverlay) closeDrawer(); });
+            closeLightboxBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (!lightbox.classList.contains('hidden')) closeLightbox();
+                    else if (!detailOverlay.classList.contains('hidden')) closeDrawer();
                 }
-            }, 600);
+            });
         }
 
-        function seekSong(event) {
-            const rect = event.currentTarget.getBoundingClientRect();
-            const clickX = event.clientX - rect.left;
-            const width = rect.width;
-            const percent = clickX / width;
-            currentProgressSec = Math.floor(percent * totalDurationSec);
-            
-            const min = Math.floor(currentProgressSec / 60);
-            const sec = currentProgressSec % 60;
-            document.getElementById('current-time').innerText = `${min}:${sec < 10 ? '0' : ''}${sec}`;
-            document.getElementById('song-progress').style.width = `${percent * 100}%`;
-        }
-
-        function playPreviousSong() { showCustomModal('播放提示', '已切換至上一首單曲'); }
-        function playNextSong() { showCustomModal('播放提示', '已切換至下一首單曲'); }
-
-        function adjustVolume(val) {
-            if(masterGain && audioCtx) {
-                masterGain.gain.setValueAtTime(val / 100 * 0.4, audioCtx.currentTime);
-            }
-        }
-
-        function toggleLike(id) {
-            const song = musicLibrary.find(s => s.id === id);
-            if(song) {
-                song.liked = !song.liked;
-                renderLibrary();
-            }
-        }
-
-        function toggleLikeCurrent() {
-            if(!currentPlayingId) return;
-            const song = musicLibrary.find(s => s.id === currentPlayingId);
-            if(song) {
-                song.liked = !song.liked;
-                const likeIcon = document.getElementById('player-like-icon');
-                likeIcon.className = song.liked ? "fa-solid fa-heart text-pink-500 text-lg" : "fa-regular fa-heart text-lg";
-                renderLibrary();
-            }
-        }
-
-        renderExplore();
+        document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
 </html>
