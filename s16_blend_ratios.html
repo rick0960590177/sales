@@ -522,15 +522,109 @@
                 </div>
             </div>
         </section>
+
+        <!-- Section 6: 05 · CONTACT / 聯絡我們（Zalo） -->
+        <section class="py-12 sm:py-16">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <div class="font-mono text-[11px] tracking-[0.18em] text-terracotta uppercase mb-2">
+                        05 · CONTACT
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
+                        聯絡我們（Zalo）
+                    </h2>
+                </div>
+                <p class="font-mono text-[11px] text-ink-muted">CLICK QR CODE TO ENLARGE FOR SCANNING</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-ink bg-paper">
+                <!-- Card 1: Changyuwei -->
+                <div class="border-r border-b border-ink p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                    <button
+                        type="button"
+                        onclick="openQrLightbox('https://github.com/rick0960590177/sales/blob/main/zalo-changyuwei.jpg?raw=true', 'Changyuwei', '中文 / English · B2B 批發與烘焙諮詢')"
+                        class="w-40 sm:w-44 shrink-0 bg-white border border-ink p-2 cursor-zoom-in hover:border-terracotta transition"
+                        aria-label="放大檢視 Changyuwei Zalo QR Code"
+                    >
+                        <img
+                            src="https://github.com/rick0960590177/sales/blob/main/zalo-changyuwei.jpg?raw=true"
+                            alt="Changyuwei Zalo QR Code"
+                            class="w-full h-auto block aspect-square object-contain"
+                            onerror="this.onerror=null; this.src='https://placehold.co/320x320/FFFFFF/1C1917?text=zalo-changyuwei.jpg';"
+                        >
+                    </button>
+                    <div class="flex-1 text-center sm:text-left space-y-2">
+                        <div class="font-mono text-[10px] tracking-[0.15em] text-terracotta uppercase">ZALO 01</div>
+                        <h3 class="font-serif text-2xl font-bold text-ink">Changyuwei</h3>
+                        <p class="font-mono text-xs text-ink-muted">中文 / English · B2B 批發與烘焙諮詢</p>
+                        <p class="text-xs text-ink-muted leading-relaxed pt-2 border-t border-rule">
+                            如需中文或英文洽詢生豆採購、客製化拼配比例與批發合作，請點擊左側 QR Code 放大掃描。
+                        </p>
+                        <div class="font-mono text-[10px] text-ink-muted/80 pt-1">FILE: zalo-changyuwei.jpg</div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Miukphung -->
+                <div class="border-r border-b border-ink p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                    <button
+                        type="button"
+                        onclick="openQrLightbox('https://github.com/rick0960590177/sales/blob/main/zalo-miukphung.jpg?raw=true', 'Miukphung', 'Tiếng Việt / English · 越南當地業務與訂購')"
+                        class="w-40 sm:w-44 shrink-0 bg-white border border-ink p-2 cursor-zoom-in hover:border-terracotta transition"
+                        aria-label="放大檢視 Miukphung Zalo QR Code"
+                    >
+                        <img
+                            src="https://github.com/rick0960590177/sales/blob/main/zalo-miukphung.jpg?raw=true"
+                            alt="Miukphung Zalo QR Code"
+                            class="w-full h-auto block aspect-square object-contain"
+                            onerror="this.onerror=null; this.src='https://placehold.co/320x320/FFFFFF/1C1917?text=zalo-miukphung.jpg';"
+                        >
+                    </button>
+                    <div class="flex-1 text-center sm:text-left space-y-2">
+                        <div class="font-mono text-[10px] tracking-[0.15em] text-terracotta uppercase">ZALO 02</div>
+                        <h3 class="font-serif text-2xl font-bold text-ink">Miukphung</h3>
+                        <p class="font-mono text-xs text-ink-muted">Tiếng Việt / English · 越南當地業務與訂購</p>
+                        <p class="text-xs text-ink-muted leading-relaxed pt-2 border-t border-rule">
+                            如需越南文或英文洽詢訂單配送、產品規格與門市合作，請點擊左側 QR Code 放大掃描。
+                        </p>
+                        <div class="font-mono text-[10px] text-ink-muted/80 pt-1">FILE: zalo-miukphung.jpg</div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
     <footer class="border-t border-ink">
         <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
             <span class="text-ink font-medium">品牌：Phoenix · 烘焙廠商：Viebucks</span>
-            <span>Arabica S16 × Robusta S16 不同比例混合配方全指南</span>
+            <span>© 2026 Phoenix · Viebucks Coffee Roasters</span>
         </div>
     </footer>
+
+    <!-- Zalo QR Code Lightbox Modal -->
+    <div id="qrLightbox" class="fixed inset-0 z-50 hidden bg-ink/80 items-center justify-center p-4 sm:p-8">
+        <div class="bg-paper border border-ink max-w-md w-full p-6 sm:p-8 relative">
+            <button
+                id="closeQrLightboxBtn"
+                type="button"
+                class="absolute top-4 right-4 font-mono text-xs px-2.5 py-1 border border-ink hover:bg-ink hover:text-paper transition"
+            >
+                CLOSE [ESC]
+            </button>
+            <div class="font-mono text-[10px] tracking-[0.16em] text-terracotta uppercase mb-4">ZALO QR CODE</div>
+            <div class="bg-white border border-ink p-3 mb-5">
+                <img
+                    id="qrLightboxImg"
+                    src=""
+                    alt=""
+                    class="w-full h-auto block aspect-square object-contain"
+                    onerror="this.onerror=null; this.src='https://placehold.co/400x400/FFFFFF/1C1917?text=QR+CODE';"
+                >
+            </div>
+            <h4 id="qrLightboxName" class="font-serif text-2xl font-bold text-ink"></h4>
+            <p id="qrLightboxSub" class="font-mono text-xs text-ink-muted mt-1"></p>
+        </div>
+    </div>
 
     <script>
         /* =========================================================
@@ -809,7 +903,38 @@
                     renderBrewPanel();
                 });
             });
+
+            // QR Code Lightbox events
+            const qrLightbox = document.getElementById('qrLightbox');
+            document.getElementById('closeQrLightboxBtn').addEventListener('click', closeQrLightbox);
+            qrLightbox.addEventListener('click', (e) => {
+                if (e.target === qrLightbox) closeQrLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !qrLightbox.classList.contains('hidden')) {
+                    closeQrLightbox();
+                }
+            });
         });
+
+        function openQrLightbox(src, name, sub) {
+            const img = document.getElementById('qrLightboxImg');
+            img.src = src;
+            img.alt = `${name} Zalo QR Code`;
+            document.getElementById('qrLightboxName').textContent = name;
+            document.getElementById('qrLightboxSub').textContent = sub;
+            const modal = document.getElementById('qrLightbox');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeQrLightbox() {
+            const modal = document.getElementById('qrLightbox');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
     </script>
 </body>
 </html>
