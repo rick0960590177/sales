@@ -386,17 +386,17 @@
             </div>
 
             <div id="brewTabs" class="flex flex-wrap border-t border-l border-r border-ink">
-                <button data-brew="espresso" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-r border-ink bg-ink text-paper">
-                    義式濃縮 (Espresso)
+                <button data-brew="v60" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-r border-ink bg-ink text-paper">
+                    手沖 V60
                 </button>
-                <button data-brew="moka" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-r border-ink bg-paper text-ink-muted hover:text-ink">
-                    摩卡壺 (Moka Pot)
+                <button data-brew="steep-clever" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-r border-ink bg-paper text-ink-muted hover:text-ink">
+                    浸泡式/聰明濾杯
                 </button>
-                <button data-brew="phin" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-r border-ink bg-paper text-ink-muted hover:text-ink">
-                    越南滴濾壺 (Phin Filter)
+                <button data-brew="espresso" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-r border-ink bg-paper text-ink-muted hover:text-ink">
+                    義式濃縮 Espresso
                 </button>
-                <button data-brew="pour-immersion" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-ink bg-paper text-ink-muted hover:text-ink">
-                    手沖 / 浸泡式
+                <button data-brew="cold-brew" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-ink bg-paper text-ink-muted hover:text-ink">
+                    冷萃
                 </button>
             </div>
 
@@ -496,15 +496,107 @@
                 </div>
             </div>
         </section>
+
+        <!-- 7. 05 · CONTACT / 聯絡我們（Zalo） -->
+        <section class="py-12 sm:py-16">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <div class="font-mono text-[11px] tracking-[0.18em] text-terracotta uppercase mb-2">
+                        05 · CONTACT
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
+                        聯絡我們（Zalo）
+                    </h2>
+                </div>
+                <p class="font-mono text-[11px] text-ink-muted">CLICK QR CODE TO ENLARGE FOR SCANNING</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-rule bg-paper">
+                <!-- Card 1: Changyuwei -->
+                <div class="border-r border-b border-rule p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                    <button
+                        type="button"
+                        onclick="openQrLightbox('https://github.com/rick0960590177/sales/blob/main/zalo-changyuwei.jpg?raw=true', 'Changyuwei', '中文 / English · B2B 批發與烘焙諮詢')"
+                        class="w-40 sm:w-44 shrink-0 bg-white border border-ink p-2 cursor-zoom-in hover:border-terracotta transition"
+                        aria-label="放大檢視 Changyuwei Zalo QR Code"
+                    >
+                        <img
+                            src="https://github.com/rick0960590177/sales/blob/main/zalo-changyuwei.jpg?raw=true"
+                            alt="Changyuwei Zalo QR Code"
+                            class="w-full h-auto block aspect-square object-contain"
+                            onerror="this.onerror=null; this.src='https://placehold.co/320x320/FFFFFF/1C1917?text=zalo-changyuwei.jpg';"
+                        >
+                    </button>
+                    <div class="flex-1 text-center sm:text-left space-y-2">
+                        <div class="font-mono text-[10px] tracking-[0.15em] text-terracotta uppercase">ZALO 01</div>
+                        <h3 class="font-serif text-2xl font-bold text-ink">Changyuwei</h3>
+                        <p class="font-mono text-xs text-ink-muted">中文 / English · B2B 批發與烘焙諮詢</p>
+                        <p class="text-xs text-ink-muted leading-relaxed pt-2 border-t border-rule">
+                            點擊圖片放大掃描
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Miukphung -->
+                <div class="border-r border-b border-rule p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                    <button
+                        type="button"
+                        onclick="openQrLightbox('https://github.com/rick0960590177/sales/blob/main/zalo-miukphung.jpg?raw=true', 'Miukphung', 'Tiếng Việt / English · 越南當地業務與訂購')"
+                        class="w-40 sm:w-44 shrink-0 bg-white border border-ink p-2 cursor-zoom-in hover:border-terracotta transition"
+                        aria-label="放大檢視 Miukphung Zalo QR Code"
+                    >
+                        <img
+                            src="https://github.com/rick0960590177/sales/blob/main/zalo-miukphung.jpg?raw=true"
+                            alt="Miukphung Zalo QR Code"
+                            class="w-full h-auto block aspect-square object-contain"
+                            onerror="this.onerror=null; this.src='https://placehold.co/320x320/FFFFFF/1C1917?text=zalo-miukphung.jpg';"
+                        >
+                    </button>
+                    <div class="flex-1 text-center sm:text-left space-y-2">
+                        <div class="font-mono text-[10px] tracking-[0.15em] text-terracotta uppercase">ZALO 02</div>
+                        <h3 class="font-serif text-2xl font-bold text-ink">Miukphung</h3>
+                        <p class="font-mono text-xs text-ink-muted">Tiếng Việt / English · 越南當地業務與訂購</p>
+                        <p class="text-xs text-ink-muted leading-relaxed pt-2 border-t border-rule">
+                            點擊圖片放大掃描
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- 7. 頁尾 (Footer) -->
+    <!-- 8. 頁尾 (Footer) -->
     <footer class="border-t border-ink">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
             <span class="text-ink font-medium">品牌：Phoenix · 烘焙廠商：Viebucks</span>
-            <span>Robusta S16 · 3-Roast Blend · Tây Nguyên, Vietnam</span>
+            <span>© 2026 Phoenix · Viebucks Coffee Roasters</span>
         </div>
     </footer>
+
+    <!-- Zalo QR Code Lightbox Modal -->
+    <div id="qrLightbox" class="fixed inset-0 z-50 hidden bg-ink/80 items-center justify-center p-4 sm:p-8">
+        <div class="bg-paper border border-ink max-w-md w-full p-6 sm:p-8 relative">
+            <button
+                id="closeQrLightboxBtn"
+                type="button"
+                class="absolute top-4 right-4 font-mono text-xs px-2.5 py-1 border border-ink hover:bg-ink hover:text-paper transition"
+            >
+                CLOSE [ESC]
+            </button>
+            <div class="font-mono text-[10px] tracking-[0.16em] text-terracotta uppercase mb-4">ZALO QR CODE</div>
+            <div class="bg-white border border-ink p-3 mb-5">
+                <img
+                    id="qrLightboxImg"
+                    src=""
+                    alt=""
+                    class="w-full h-auto block aspect-square object-contain"
+                    onerror="this.onerror=null; this.src='https://placehold.co/400x400/FFFFFF/1C1917?text=QR+CODE';"
+                >
+            </div>
+            <h4 id="qrLightboxName" class="font-serif text-2xl font-bold text-ink"></h4>
+            <p id="qrLightboxSub" class="font-mono text-xs text-ink-muted mt-1"></p>
+        </div>
+    </div>
 
     <script>
         /* =========================================================
@@ -626,21 +718,21 @@
            2. 4 種沖煮方式參數切換器
         ========================================================= */
         const brewData = {
+            v60: {
+                dose: '16 g', water: '240 ml 熱水', temp: '88–90°C', grind: '680 µm (中研磨)', time: '02:30–02:50',
+                tip: '略降溫水溫可柔化深焙苦韻，讓 20% 淺焙的日曬果香與 50% 中焙的堅果甘甜清晰呈現，尾韻乾淨圓潤。'
+            },
+            'steep-clever': {
+                dose: '16 g', water: '240 ml 熱水', temp: '88–90°C', grind: '720 µm (中粗研磨)', time: '03:00–03:30',
+                tip: '聰明濾杯閥門關閉後先注水再輕拌 3 下，浸泡 2 分鐘後移置馬克杯過濾，兼顧厚實醇度與乾淨尾韻。'
+            },
             espresso: {
                 dose: '18 g', water: '36 g 濃縮液', temp: '92°C', grind: '260 µm (義式細)', time: '26–30 s',
                 tip: '建議於 9 bar 穩定萃取。濃密金黃虎斑 Crema 搭配黑巧克力與烤堅果甜感，單飲或製作成拿鐵皆極具辨識度。'
             },
-            moka: {
-                dose: '18 g', water: '下壺洩壓閥下', temp: '溫水 ~70°C 起煮', grind: '420 µm (細研磨)', time: '03:30–04:30',
-                tip: '粉槽填平不壓緊。以中小火加熱至咖啡液轉為淡金黃泡沫即刻離火，能保留最佳的焦糖香氣與圓潤厚實感。'
-            },
-            phin: {
-                dose: '20 g', water: '100 ml 熱水', temp: '92–94°C', grind: '500 µm (基準)', time: '04:00–05:00',
-                tip: '先注入 20ml 熱水悶蒸 30 秒，再補滿至 100ml。搭配煉乳（Cà Phê Sữa Đá）可將 30% 深焙的醇厚體感發揮得淋漓盡致。'
-            },
-            'pour-immersion': {
-                dose: '16 g', water: '240 ml 熱水', temp: '88–90°C', grind: '680 µm (中研磨)', time: '02:30–03:30',
-                tip: '略降溫水溫可柔化深焙苦韻，讓 20% 淺焙的日曬果香與 50% 中焙的堅果甘甜清晰呈現，尾韻乾淨圓潤。'
+            'cold-brew': {
+                dose: '40 g', water: '400 ml 冷水', temp: '常溫 / 4°C', grind: '850 µm (粗研磨)', time: '10–12 小時',
+                tip: '密封冷藏浸泡 10–12 小時後過濾，大幅降低刺激苦韻並放大黑可可與焦糖甜感，加冰塊飲用極為滑順。'
             }
         };
 
@@ -667,7 +759,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             selectRoast('blend');
-            selectBrew('espresso');
+            selectBrew('v60');
 
             document.querySelectorAll('.roast-btn').forEach(btn => {
                 btn.addEventListener('click', () => selectRoast(btn.dataset.roast));
@@ -675,7 +767,38 @@
             document.querySelectorAll('.brew-tab').forEach(btn => {
                 btn.addEventListener('click', () => selectBrew(btn.dataset.brew));
             });
+
+            // QR Code Lightbox events
+            const qrLightbox = document.getElementById('qrLightbox');
+            document.getElementById('closeQrLightboxBtn').addEventListener('click', closeQrLightbox);
+            qrLightbox.addEventListener('click', (e) => {
+                if (e.target === qrLightbox) closeQrLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !qrLightbox.classList.contains('hidden')) {
+                    closeQrLightbox();
+                }
+            });
         });
+
+        function openQrLightbox(src, name, sub) {
+            const img = document.getElementById('qrLightboxImg');
+            img.src = src;
+            img.alt = `${name} Zalo QR Code`;
+            document.getElementById('qrLightboxName').textContent = name;
+            document.getElementById('qrLightboxSub').textContent = sub;
+            const modal = document.getElementById('qrLightbox');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeQrLightbox() {
+            const modal = document.getElementById('qrLightbox');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
     </script>
 </body>
 </html>
