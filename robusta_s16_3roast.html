@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Robusta S16 · 3-Roast Blend | PHOENIX · Viebucks Coffee Roasters</title>
+    <title>Robusta S16 · 3-Roast Blend | 品牌：Phoenix · 烘焙廠商：Viebucks</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Noto Serif TC, Cormorant Garamond, IBM Plex Mono, Noto Sans TC -->
@@ -21,6 +21,7 @@
                         'ink-muted': '#57534E',
                         rule: '#D5CEC2',
                         terracotta: '#8C4A2F',
+                        roast: '#4A2C1D',
                     },
                     fontFamily: {
                         serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -48,51 +49,8 @@
         ::-webkit-scrollbar-thumb { background: #C2B9AA; }
         ::-webkit-scrollbar-thumb:hover { background: #8C4A2F; }
 
-        /* 70x100mm 印刷標籤卡比例 */
-        .spec-label-card {
-            width: 100%;
-            max-width: 315px;
-            aspect-ratio: 70 / 100;
-            background-color: #F4F1EA;
-            border: 1px solid #1C1917;
-        }
-
-        /* 按鈕與頁籤互動轉場 */
         .roast-btn, .brew-tab {
             transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-        }
-
-        /* 獨立列印 70x100mm 品質規格標籤卡 */
-        @media print {
-            @page {
-                size: 70mm 100mm;
-                margin: 0;
-            }
-            body {
-                background: #FFFFFF !important;
-                margin: 0 !important;
-                padding: 0 !important;
-            }
-            body * {
-                visibility: hidden;
-            }
-            #printableLabelCard, #printableLabelCard * {
-                visibility: visible;
-            }
-            #printableLabelCard {
-                position: fixed;
-                left: 0;
-                top: 0;
-                width: 70mm !important;
-                height: 100mm !important;
-                max-width: none !important;
-                border: 1px solid #1C1917 !important;
-                background: #F4F1EA !important;
-                padding: 5mm !important;
-                box-sizing: border-box;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
         }
     </style>
 </head>
@@ -104,19 +62,19 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
                 <div>
                     <div class="font-mono text-[11px] tracking-[0.22em] text-ink-muted uppercase mb-2.5">
-                        PHOENIX · VIEBUCKS COFFEE ROASTERS
+                        品牌：Phoenix · 烘焙廠商：Viebucks
                     </div>
                     <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-none">
                         Robusta S16 <span class="font-display italic font-medium text-ink-muted text-2xl sm:text-4xl lg:text-5xl">· 3-Roast Blend</span>
                     </h1>
                     <p class="font-serif text-sm sm:text-base lg:text-lg text-ink-muted mt-3 max-w-2xl leading-relaxed">
-                        三烘焙度層次拼配 — 100% 西原產區（Tây Nguyên）天然日曬 Robusta，零人工香精，以淺中深三段烘焙比例打造立體風味。
+                        三烘焙度混合配方 — 100% 越南西原產區（Tây Nguyên）S16 篩網分級豆，零人工香精，以淺 20% / 中 50% / 深 30% 三段烘焙比例建構立體層次。
                     </p>
                 </div>
                 <div class="flex md:flex-col items-start md:items-end justify-between gap-1 font-mono text-[11px] text-ink-muted border-t border-rule pt-3 md:border-t-0 md:pt-0 shrink-0">
                     <span>LOT REF: VN-TN-R16-3R</span>
                     <span>BLEND: 20 / 50 / 30%</span>
-                    <span class="text-terracotta font-medium">AVG AGTRON #52 · D50 500 µm</span>
+                    <span class="text-terracotta font-medium">AVG AGTRON #52 · D50 = 500 µm</span>
                 </div>
             </div>
         </div>
@@ -124,153 +82,155 @@
 
     <main class="flex-1 max-w-[1320px] w-full mx-auto px-5 sm:px-8 lg:px-12">
 
-        <!-- 2. 6 欄核心規格帶 (Specification Strip) -->
+        <!-- 2. 6 欄核心規格帶 (Core Spec Strip) -->
         <section aria-label="核心規格摘要" class="border-b border-ink">
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-y md:divide-y-0 divide-rule border-l border-r border-rule">
                 <div class="p-4 sm:p-5 border-r border-rule">
-                    <div class="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase mb-1.5">Origin / Process</div>
-                    <div class="font-serif text-sm sm:text-base font-bold text-ink">Tây Nguyên / Natural</div>
-                    <div class="font-mono text-[11px] text-ink-muted mt-0.5">西原產區・天然日曬</div>
+                    <div class="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase mb-1.5">Origin · 產地</div>
+                    <div class="font-serif text-sm sm:text-base font-bold text-ink">Tây Nguyên</div>
+                    <div class="font-mono text-[11px] text-ink-muted mt-0.5">越南西原高原</div>
                 </div>
                 <div class="p-4 sm:p-5 lg:border-r border-rule">
-                    <div class="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase mb-1.5">Screen Size</div>
+                    <div class="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase mb-1.5">Process · 處理法</div>
+                    <div class="font-serif text-sm sm:text-base font-bold text-ink">日曬 / 蜜處理</div>
+                    <div class="font-mono text-[11px] text-ink-muted mt-0.5">Natural / Honey</div>
+                </div>
+                <div class="p-4 sm:p-5 border-r border-rule">
+                    <div class="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase mb-1.5">Screen Size · 篩網</div>
                     <div class="font-mono text-sm sm:text-base font-semibold text-ink">S16 (6.35 mm)</div>
-                    <div class="font-mono text-[11px] text-ink-muted mt-0.5">篩網均勻大顆粒</div>
-                </div>
-                <div class="p-4 sm:p-5 border-r border-rule">
-                    <div class="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase mb-1.5">Roast Ratio</div>
-                    <div class="font-mono text-sm sm:text-base font-semibold text-terracotta">20 / 50 / 30%</div>
-                    <div class="font-mono text-[11px] text-ink-muted mt-0.5">淺 / 中 / 深拼配</div>
+                    <div class="font-mono text-[11px] text-ink-muted mt-0.5">均勻大顆粒分級</div>
                 </div>
                 <div class="p-4 sm:p-5 lg:border-r border-rule">
-                    <div class="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase mb-1.5">Avg. Roast Value</div>
+                    <div class="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase mb-1.5">Avg. Roast · 色值</div>
                     <div class="font-mono text-sm sm:text-base font-semibold text-terracotta">Agtron #52</div>
-                    <div class="font-mono text-[11px] text-ink-muted mt-0.5">綜合平均色值</div>
+                    <div class="font-mono text-[11px] text-ink-muted mt-0.5">20 / 50 / 30% 加權</div>
                 </div>
                 <div class="p-4 sm:p-5 border-r border-rule">
-                    <div class="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase mb-1.5">Grind Size</div>
+                    <div class="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase mb-1.5">Grind Size · 粒徑</div>
                     <div class="font-mono text-sm sm:text-base font-semibold text-ink">D50 = 500 µm</div>
-                    <div class="font-mono text-[11px] text-ink-muted mt-0.5">義式 / 越南壺基準</div>
+                    <div class="font-mono text-[11px] text-ink-muted mt-0.5">義式 / 濾壺基準</div>
                 </div>
                 <div class="p-4 sm:p-5">
-                    <div class="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase mb-1.5">Oxygen Standard</div>
+                    <div class="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase mb-1.5">Packaging · 殘氧</div>
                     <div class="font-mono text-sm sm:text-base font-semibold text-ink">O₂ ≤ 1.5%</div>
                     <div class="font-mono text-[11px] text-ink-muted mt-0.5">充氮氣密保鮮</div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. 建築製圖風單線 SVG 主視覺 & 產品哲學 -->
+        <!-- 3. 建築製圖風單線 SVG 主視覺 & 配方哲學 -->
         <section class="py-10 sm:py-14 border-b border-rule grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <!-- 左側：單線技術剖面圖 SVG -->
+            <!-- 左側：單線建築製圖風 SVG -->
             <div class="lg:col-span-7">
                 <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.15em] text-ink-muted uppercase mb-2.5">
-                    <span>FIG. 01 — S16 SIEVE, 3-ROAST STACK &amp; TÂY NGUYÊN CONTOUR</span>
-                    <span class="text-terracotta">TECH SPEC</span>
+                    <span>FIG. 01 — S16 SIEVE APERTURE, BEAN CROSS-SECTION &amp; 3-TIER ROAST CURVES</span>
+                    <span class="text-terracotta">TECHNICAL DRAWING</span>
                 </div>
                 <div class="border border-ink bg-paper p-4 sm:p-6">
-                    <svg viewBox="0 0 640 340" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" fill="none">
-                        <!-- 分區輔助虛線 -->
-                        <line x1="214" y1="16" x2="214" y2="324" stroke="#D5CEC2" stroke-width="0.9" stroke-dasharray="3 3"/>
-                        <line x1="428" y1="16" x2="428" y2="324" stroke="#D5CEC2" stroke-width="0.9" stroke-dasharray="3 3"/>
+                    <svg viewBox="0 0 660 320" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <!-- 分欄輔助虛線 -->
+                        <line x1="210" y1="16" x2="210" y2="304" stroke="#D5CEC2" stroke-width="0.9" stroke-dasharray="3 3"/>
+                        <line x1="418" y1="16" x2="418" y2="304" stroke="#D5CEC2" stroke-width="0.9" stroke-dasharray="3 3"/>
 
-                        <!-- 區塊 A：S16 篩網網格 (6.35 mm) -->
-                        <text x="18" y="34" font-family="IBM Plex Mono" font-size="10" fill="#57534E">A. S16 SIEVE MESH</text>
-                        <rect x="30" y="64" width="152" height="152" stroke="#1C1917" stroke-width="1.3"/>
-                        <circle cx="68" cy="102" r="14" stroke="#1C1917" stroke-width="1.2"/>
-                        <circle cx="106" cy="102" r="14" stroke="#1C1917" stroke-width="1.2"/>
-                        <circle cx="144" cy="102" r="14" stroke="#1C1917" stroke-width="1.2"/>
-                        <circle cx="68" cy="140" r="14" stroke="#1C1917" stroke-width="1.2"/>
-                        <circle cx="106" cy="140" r="14" fill="#EDE8DE" stroke="#8C4A2F" stroke-width="1.6"/>
-                        <circle cx="144" cy="140" r="14" stroke="#1C1917" stroke-width="1.2"/>
-                        <circle cx="68" cy="178" r="14" stroke="#1C1917" stroke-width="1.2"/>
-                        <circle cx="106" cy="178" r="14" stroke="#1C1917" stroke-width="1.2"/>
-                        <circle cx="144" cy="178" r="14" stroke="#1C1917" stroke-width="1.2"/>
-                        <!-- 尺寸線 -->
-                        <line x1="92" y1="242" x2="120" y2="242" stroke="#8C4A2F" stroke-width="1.4"/>
-                        <line x1="92" y1="234" x2="92" y2="250" stroke="#8C4A2F" stroke-width="1.2"/>
-                        <line x1="120" y1="234" x2="120" y2="250" stroke="#8C4A2F" stroke-width="1.2"/>
-                        <line x1="92" y1="140" x2="92" y2="234" stroke="#D5CEC2" stroke-width="0.9" stroke-dasharray="2 2"/>
-                        <line x1="120" y1="140" x2="120" y2="234" stroke="#D5CEC2" stroke-width="0.9" stroke-dasharray="2 2"/>
-                        <text x="106" y="272" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C4A2F">Ø 6.35 mm</text>
-                        <text x="106" y="290" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#57534E">SCREEN #16 / 64 INCH</text>
+                        <!-- A. S16 篩網孔徑 (6.35 mm) -->
+                        <text x="16" y="32" font-family="IBM Plex Mono" font-size="9.5" fill="#57534E">A. S16 SIEVE APERTURE</text>
+                        <rect x="28" y="58" width="152" height="152" stroke="#1C1917" stroke-width="1.3"/>
+                        <circle cx="66" cy="96" r="14" stroke="#1C1917" stroke-width="1.1"/>
+                        <circle cx="104" cy="96" r="14" stroke="#1C1917" stroke-width="1.1"/>
+                        <circle cx="142" cy="96" r="14" stroke="#1C1917" stroke-width="1.1"/>
+                        <circle cx="66" cy="134" r="14" stroke="#1C1917" stroke-width="1.1"/>
+                        <circle cx="104" cy="134" r="14" fill="#EDE8DE" stroke="#8C4A2F" stroke-width="1.6"/>
+                        <circle cx="142" cy="134" r="14" stroke="#1C1917" stroke-width="1.1"/>
+                        <circle cx="66" cy="172" r="14" stroke="#1C1917" stroke-width="1.1"/>
+                        <circle cx="104" cy="172" r="14" stroke="#1C1917" stroke-width="1.1"/>
+                        <circle cx="142" cy="172" r="14" stroke="#1C1917" stroke-width="1.1"/>
+                        <!-- 游標卡尺尺寸標註 -->
+                        <line x1="90" y1="134" x2="90" y2="230" stroke="#8C4A2F" stroke-width="0.9" stroke-dasharray="2 2"/>
+                        <line x1="118" y1="134" x2="118" y2="230" stroke="#8C4A2F" stroke-width="0.9" stroke-dasharray="2 2"/>
+                        <line x1="90" y1="238" x2="118" y2="238" stroke="#8C4A2F" stroke-width="1.4"/>
+                        <line x1="90" y1="230" x2="90" y2="246" stroke="#8C4A2F" stroke-width="1.2"/>
+                        <line x1="118" y1="230" x2="118" y2="246" stroke="#8C4A2F" stroke-width="1.2"/>
+                        <text x="104" y="268" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#8C4A2F">Ø 6.35 mm</text>
+                        <text x="104" y="286" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#57534E">SCREEN #16 / 64 INCH</text>
 
-                        <!-- 區塊 B：三段烘焙豆色層次剖面堆疊 (20% / 50% / 30%) -->
-                        <text x="234" y="34" font-family="IBM Plex Mono" font-size="10" fill="#57534E">B. 3-ROAST LAYER RATIO</text>
-                        <!-- 堆疊柱狀體 x=244, w=90, total h=200 (y=64 to 264) -->
-                        <!-- Light 20% = 40px -->
-                        <rect x="244" y="64" width="90" height="40" fill="#A67E58" stroke="#1C1917" stroke-width="1.2"/>
-                        <!-- Medium 50% = 100px -->
-                        <rect x="244" y="104" width="90" height="100" fill="#6D452A" stroke="#1C1917" stroke-width="1.2"/>
-                        <!-- Dark 30% = 60px -->
-                        <rect x="244" y="204" width="90" height="60" fill="#2E1C11" stroke="#1C1917" stroke-width="1.2"/>
+                        <!-- B. 咖啡豆剖面構造 -->
+                        <text x="228" y="32" font-family="IBM Plex Mono" font-size="9.5" fill="#57534E">B. ROBUSTA CROSS-SECTION</text>
+                        <g transform="translate(314, 146)">
+                            <ellipse cx="0" cy="0" rx="54" ry="66" stroke="#1C1917" stroke-width="1.5"/>
+                            <ellipse cx="0" cy="0" rx="45" ry="56" stroke="#D5CEC2" stroke-width="1" stroke-dasharray="3 2"/>
+                            <!-- Robusta 筆直中線 -->
+                            <line x1="0" y1="-64" x2="0" y2="64" stroke="#8C4A2F" stroke-width="1.7"/>
+                            <line x1="-68" y1="0" x2="68" y2="0" stroke="#D5CEC2" stroke-width="0.8" stroke-dasharray="2 2"/>
+                            <!-- 引線標註 -->
+                            <path d="M 38 -36 L 64 -52" stroke="#8C4A2F" stroke-width="0.9" stroke-dasharray="2 2"/>
+                            <text x="66" y="-54" font-family="IBM Plex Mono" font-size="7.5" fill="#8C4A2F">HIGH</text>
+                            <text x="66" y="-44" font-family="IBM Plex Mono" font-size="7.5" fill="#8C4A2F">DENSITY</text>
+                            <text x="0" y="96" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#1C1917">STRAIGHT CREASE</text>
+                            <text x="0" y="114" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#57534E">NATURAL / HONEY</text>
+                        </g>
 
-                        <!-- 右側比例尺引線與標註 -->
-                        <line x1="334" y1="84" x2="348" y2="84" stroke="#1C1917" stroke-width="1"/>
-                        <text x="352" y="81" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="#1C1917">20% LIGHT</text>
-                        <text x="352" y="94" font-family="IBM Plex Mono" font-size="8.5" fill="#57534E">Agtron #65</text>
+                        <!-- C. 三段烘焙曲線圖 (3-Tier Roast Profile Curves) -->
+                        <text x="436" y="32" font-family="IBM Plex Mono" font-size="9.5" fill="#57534E">C. 3-TIER ROAST CURVES</text>
+                        <g transform="translate(438, 60)">
+                            <!-- 座標軸 -->
+                            <line x1="16" y1="184" x2="200" y2="184" stroke="#1C1917" stroke-width="1.2"/>
+                            <line x1="16" y1="14" x2="16" y2="184" stroke="#1C1917" stroke-width="1.2"/>
+                            <!-- 水平格線 -->
+                            <line x1="16" y1="60" x2="200" y2="60" stroke="#D5CEC2" stroke-width="0.8" stroke-dasharray="2 2"/>
+                            <line x1="16" y1="120" x2="200" y2="120" stroke="#D5CEC2" stroke-width="0.8" stroke-dasharray="2 2"/>
 
-                        <line x1="334" y1="154" x2="348" y2="154" stroke="#8C4A2F" stroke-width="1.2"/>
-                        <text x="352" y="151" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="#8C4A2F">50% MEDIUM</text>
-                        <text x="352" y="164" font-family="IBM Plex Mono" font-size="8.5" fill="#57534E">Agtron #54</text>
+                            <!-- 淺焙曲線 #65 (20%) -->
+                            <path d="M 16 144 Q 56 172, 94 114 T 146 68" stroke="#8C4A2F" stroke-width="1.3" stroke-dasharray="4 2"/>
+                            <circle cx="146" cy="68" r="2.8" fill="#8C4A2F"/>
+                            <text x="152" y="70" font-family="IBM Plex Mono" font-size="8" fill="#8C4A2F">#65 (20%)</text>
 
-                        <line x1="334" y1="234" x2="348" y2="234" stroke="#1C1917" stroke-width="1"/>
-                        <text x="352" y="231" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="#1C1917">30% DARK</text>
-                        <text x="352" y="244" font-family="IBM Plex Mono" font-size="8.5" fill="#57534E">Agtron #40</text>
+                            <!-- 中焙曲線 #52 (50%) -->
+                            <path d="M 16 144 Q 58 174, 102 108 T 168 48" stroke="#1C1917" stroke-width="1.6"/>
+                            <circle cx="168" cy="48" r="3" fill="#1C1917"/>
+                            <text x="148" y="40" font-family="IBM Plex Mono" font-size="8" font-weight="600" fill="#1C1917">#52 (50%)</text>
 
-                        <!-- 綜合標註 -->
-                        <line x1="244" y1="278" x2="334" y2="278" stroke="#8C4A2F" stroke-width="1.2"/>
-                        <text x="289" y="294" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#8C4A2F">AVG: #52</text>
+                            <!-- 深焙曲線 #40 (30%) -->
+                            <path d="M 16 144 Q 60 176, 110 102 T 192 24" stroke="#4A2C1D" stroke-width="1.8"/>
+                            <circle cx="192" cy="24" r="3" fill="#4A2C1D"/>
+                            <text x="154" y="18" font-family="IBM Plex Mono" font-size="8" font-weight="600" fill="#4A2C1D">#40 (30%)</text>
 
-                        <!-- 區塊 C：西原高原 Tây Nguyên 等高線圖 -->
-                        <text x="448" y="34" font-family="IBM Plex Mono" font-size="10" fill="#57534E">C. PLATEAU CONTOUR</text>
-                        <g transform="translate(448, 64)">
-                            <rect x="0" y="0" width="172" height="200" stroke="#1C1917" stroke-width="1"/>
-                            <path d="M 0 162 Q 44 140, 92 146 T 172 122" stroke="#D5CEC2" stroke-width="1"/>
-                            <path d="M 0 134 Q 54 106, 102 114 T 172 90" stroke="#C2B9AA" stroke-width="1.1"/>
-                            <path d="M 0 108 Q 62 72, 110 82 T 172 58" stroke="#1C1917" stroke-width="1.2"/>
-                            <path d="M 14 82 Q 70 42, 116 52 T 172 34" stroke="#1C1917" stroke-width="1.1"/>
-                            <circle cx="94" cy="56" r="3.5" fill="#8C4A2F"/>
-                            <line x1="94" y1="56" x2="94" y2="24" stroke="#8C4A2F" stroke-width="1"/>
-                            <text x="100" y="28" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="#8C4A2F">800 m+</text>
-                            <text x="10" y="184" font-family="IBM Plex Mono" font-size="8.5" fill="#57534E">TÂY NGUYÊN BASALT</text>
-                            <text x="10" y="220" font-family="IBM Plex Mono" font-size="9" fill="#57534E">NATURAL SUN-DRIED</text>
+                            <text x="16" y="202" font-family="IBM Plex Mono" font-size="8" fill="#57534E">00:00</text>
+                            <text x="100" y="202" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#57534E">1ST CRACK</text>
+                            <text x="196" y="202" text-anchor="end" font-family="IBM Plex Mono" font-size="8" fill="#57534E">DROP</text>
+                            <text x="106" y="226" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#57534E">TEMP (°C) × TIME (MIN)</text>
                         </g>
                     </svg>
                 </div>
             </div>
 
-            <!-- 右側：產品哲學說明 -->
+            <!-- 右側：三段烘焙拼配哲學 -->
             <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
                 <div>
                     <div class="font-mono text-[11px] tracking-[0.18em] text-terracotta uppercase mb-3">
-                        01 · BLEND PHILOSOPHY
+                        01 · 3-ROAST PHILOSOPHY
                     </div>
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug mb-4">
-                        為何需要三烘焙度拼配？
+                        單一豆種的立體光譜，<br>淺中深精準共融。
                     </h2>
-                    <div class="space-y-4 text-sm sm:text-[15px] leading-relaxed text-ink-muted">
-                        <p>
-                            單一深焙的 Robusta 容易流於焦苦扁平，而單一淺焙則難以支撐濃郁的油脂結構。Viebucks Coffee Roasters 以精準的 <strong class="text-ink font-medium">20 / 50 / 30 三段烘焙拼配</strong>，將同一批西原高地（Tây Nguyên）S16 日曬生豆的潛力完全展開。
-                        </p>
-                        <div class="border-t border-rule pt-4 space-y-3 text-sm">
-                            <div class="flex gap-3 items-baseline">
-                                <span class="font-mono text-xs font-semibold text-terracotta shrink-0 w-16">20% 淺</span>
-                                <p class="text-ink">保留天然日曬的成熟果香與明亮酸質，賦予入口時清新的前調與香氣層次。</p>
-                            </div>
-                            <div class="flex gap-3 items-baseline">
-                                <span class="font-mono text-xs font-semibold text-terracotta shrink-0 w-16">50% 中</span>
-                                <p class="text-ink">建構核心甜感，展現烤焙堅果、焦糖與柔和穀物的圓潤基調。</p>
-                            </div>
-                            <div class="flex gap-3 items-baseline">
-                                <span class="font-mono text-xs font-semibold text-terracotta shrink-0 w-16">30% 深</span>
-                                <p class="text-ink">提供厚實綿密的 Crema 油脂、深沉醇度與持久的黑巧克力、可可尾韻。</p>
-                            </div>
+                    <p class="text-sm sm:text-[15px] leading-relaxed text-ink-muted mb-5">
+                        單一深焙容易流於扁平焦苦，而單一淺焙則缺乏油脂厚度。烘焙廠商 <strong class="text-ink font-medium">Viebucks</strong> 以西原高原同批 <strong class="text-ink font-medium">Robusta S16</strong> 生豆，分別獨立執行三條烘焙曲線後進行重量拼配：
+                    </p>
+                    <div class="border-t border-rule divide-y divide-rule text-sm">
+                        <div class="py-3 flex gap-4 items-baseline">
+                            <span class="font-mono text-xs font-semibold text-terracotta shrink-0 w-20">淺焙 20%</span>
+                            <p class="text-ink leading-relaxed">Agtron #65 — 保留天然日曬與蜜處理的果香與明亮前調。</p>
+                        </div>
+                        <div class="py-3 flex gap-4 items-baseline">
+                            <span class="font-mono text-xs font-semibold text-ink shrink-0 w-20">中焙 50%</span>
+                            <p class="text-ink leading-relaxed">Agtron #52 — 建構烤焙堅果、焦糖與溫潤甜感的核心骨幹。</p>
+                        </div>
+                        <div class="py-3 flex gap-4 items-baseline">
+                            <span class="font-mono text-xs font-semibold text-roast shrink-0 w-20">深焙 30%</span>
+                            <p class="text-ink leading-relaxed">Agtron #40 — 賦予厚實醇度、綿密 Crema 油脂與黑可可尾韻。</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- 關鍵指標 -->
                 <div class="border-t border-b border-ink py-4 grid grid-cols-3 gap-4 font-mono text-center">
                     <div>
                         <div class="text-lg sm:text-xl font-semibold text-ink">100%</div>
@@ -288,103 +248,87 @@
             </div>
         </section>
 
-        <!-- 4. 互動式三烘焙度配比拆解器 (Interactive Roast Breakdown) -->
+        <!-- 4. 互動式三烘焙度配比拆解器、5 軸風味雷達圖 & Agtron 烘焙色值尺 -->
         <section class="py-10 sm:py-14 border-b border-rule">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                 <div>
                     <div class="font-mono text-[11px] tracking-[0.18em] text-terracotta uppercase mb-2">
-                        02 · INTERACTIVE ROAST BREAKDOWN
+                        02 · INTERACTIVE ROAST BREAKDOWN &amp; RADAR
                     </div>
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
-                        互動式三烘焙度配比拆解器
+                        三烘焙度配比拆解與風味雷達
                     </h2>
                 </div>
-                <p class="font-mono text-[11px] text-ink-muted">CLICK A LAYER TO INSPECT SENSORY RADAR</p>
+                <p class="font-mono text-[11px] text-ink-muted">SELECT A LAYER TO UPDATE 5-AXIS SENSORY PROFILE</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 border border-ink bg-paper">
-                <!-- 左欄：配比切換按鈕與動態說明 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 border border-ink bg-paper mb-8">
+                <!-- 左欄：互動按鈕與說明 -->
                 <div class="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between">
-                    <!-- 切換列 -->
                     <div id="roastSelector" class="grid grid-cols-2 sm:grid-cols-4 border-b border-ink">
                         <button data-roast="blend" class="roast-btn py-3.5 px-2 font-mono text-[11px] font-semibold border-r border-b sm:border-b-0 border-ink bg-ink text-paper">
-                            綜合 #52
+                            綜合拼配
                         </button>
                         <button data-roast="light" class="roast-btn py-3.5 px-2 font-mono text-[11px] font-medium border-b sm:border-b-0 sm:border-r border-ink bg-paper text-ink-muted hover:text-ink">
-                            Light 20%
+                            淺焙 20%
                         </button>
                         <button data-roast="medium" class="roast-btn py-3.5 px-2 font-mono text-[11px] font-medium border-r border-ink bg-paper text-ink-muted hover:text-ink">
-                            Medium 50%
+                            中焙 50%
                         </button>
                         <button data-roast="dark" class="roast-btn py-3.5 px-2 font-mono text-[11px] font-medium bg-paper text-ink-muted hover:text-ink">
-                            Dark 30%
+                            深焙 30%
                         </button>
                     </div>
 
-                    <!-- 動態文字說明區 -->
                     <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
                         <div>
                             <div class="flex items-center justify-between gap-4 mb-3">
                                 <span id="roastBadge" class="font-mono text-xs text-terracotta font-semibold tracking-wider uppercase">FULL BLEND · 100%</span>
                                 <span id="roastAgtronTag" class="font-mono text-xs border border-ink px-2 py-0.5 text-ink">AVG Agtron #52</span>
                             </div>
-                            <h3 id="roastHeading" class="font-serif text-2xl font-bold text-ink mb-3">綜合三烘焙度拼配</h3>
+                            <h3 id="roastHeading" class="font-serif text-2xl font-bold text-ink mb-3">綜合拼配 (Blend)</h3>
                             <p id="roastDescription" class="text-sm sm:text-[15px] text-ink-muted leading-relaxed"></p>
                         </div>
 
-                        <!-- 角色比例條 -->
+                        <!-- 比例條 -->
                         <div class="pt-4 border-t border-rule">
                             <div class="flex justify-between font-mono text-[10px] text-ink-muted mb-2">
                                 <span>PROPORTION IN BLEND</span>
                                 <span id="roastShareText" class="text-ink font-semibold">20% / 50% / 30%</span>
                             </div>
-                            <div class="w-full h-3 flex border border-ink overflow-hidden">
-                                <div id="barLight" class="h-full transition-opacity" style="width:20%; background-color:#A67E58;"></div>
+                            <div class="w-full h-3.5 flex border border-ink overflow-hidden">
+                                <div id="barLight" class="h-full transition-opacity" style="width:20%; background-color:#9C724C;"></div>
                                 <div id="barMedium" class="h-full border-l border-r border-ink transition-opacity" style="width:50%; background-color:#6D452A;"></div>
-                                <div id="barDark" class="h-full transition-opacity" style="width:30%; background-color:#2E1C11;"></div>
+                                <div id="barDark" class="h-full transition-opacity" style="width:30%; background-color:#4A2C1D;"></div>
                             </div>
                         </div>
 
-                        <!-- 關鍵風味標籤 -->
                         <div id="roastKeywords" class="flex flex-wrap gap-2 font-mono text-[11px]"></div>
                     </div>
                 </div>
 
-                <!-- 右欄：動態 5 軸風味雷達圖 (SVG) -->
+                <!-- 右欄：動態 5 軸風味雷達圖 (酸質、醇厚、甜感、油脂、苦韻) -->
                 <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col items-center justify-center bg-paper-alt/30">
                     <div class="w-full flex items-center justify-between font-mono text-[10px] text-ink-muted uppercase mb-2">
-                        <span>FIG. 02 — SENSORY PROFILE RADAR</span>
-                        <span id="radarLegendText" class="text-terracotta">AVG #52 vs COMPONENTS</span>
+                        <span>FIG. 02 — 5-AXIS FLAVOR RADAR</span>
+                        <span class="text-terracotta">LIVE COMPARISON</span>
                     </div>
-                    <svg id="radarSvg" viewBox="0 0 360 300" class="w-full max-w-[360px] h-auto" xmlns="http://www.w3.org/2000/svg" fill="none">
-                        <!-- JS 動態繪製 -->
-                    </svg>
+                    <svg id="radarSvg" viewBox="0 0 360 300" class="w-full max-w-[360px] h-auto" xmlns="http://www.w3.org/2000/svg" fill="none"></svg>
                     <div class="w-full mt-3 pt-3 border-t border-rule flex items-center justify-between font-mono text-[10px] text-ink-muted">
                         <span class="flex items-center gap-2"><span class="inline-block w-3 h-0.5 bg-terracotta"></span> 當前檢視曲線</span>
                         <span class="flex items-center gap-2"><span class="inline-block w-3 h-0 border-t border-dashed border-ink"></span> 綜合平均 (#52)</span>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <!-- 5. Agtron 烘焙色值尺 (Visual Roast Scale) -->
-        <section class="py-10 sm:py-14 border-b border-rule">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-                <div>
-                    <div class="font-mono text-[11px] tracking-[0.18em] text-terracotta uppercase mb-2">
-                        03 · VISUAL ROAST SCALE
-                    </div>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
-                        Agtron 烘焙色值尺（#35 – #85）
-                    </h2>
-                </div>
-                <span class="font-mono text-xs text-terracotta font-semibold">TARGET AVG: AGTRON #52</span>
-            </div>
-
+            <!-- Agtron 烘焙色值尺 (#65, #52, #40) -->
             <div class="border border-ink bg-paper p-5 sm:p-8">
-                <!-- 色階條與動態定位標記容器 -->
-                <div class="relative pt-10 pb-12">
-                    <!-- 6 段無漸層單色印刷色塊 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase mb-4">
+                    <span>AGTRON ROAST SCALE RULER (#35 – #85)</span>
+                    <span class="text-terracotta font-semibold">MARKED: #65 (20%) · #52 (50%) · #40 (30%)</span>
+                </div>
+
+                <div class="relative pt-10 pb-11">
                     <div class="grid grid-cols-6 border border-ink h-12 sm:h-14">
                         <div class="border-r border-ink" style="background-color:#B68E68;"></div>
                         <div class="border-r border-ink" style="background-color:#9C724C;"></div>
@@ -394,38 +338,29 @@
                         <div style="background-color:#26160D;"></div>
                     </div>
 
-                    <!-- 單點標記：#85 在 0%，#35 在 100% => pos = ((85 - value) / 50) * 100% -->
-                    <!-- Light #65 => 40% -->
+                    <!-- #65 => ((85-65)/50)*100 = 40% -->
                     <div class="absolute top-0 bottom-0 flex flex-col items-center pointer-events-none" style="left:40%; transform:translateX(-50%);">
-                        <span class="font-mono text-[10px] text-ink font-medium whitespace-nowrap">LIGHT #65</span>
-                        <span class="w-px flex-1 bg-ink/80 mt-1"></span>
+                        <span class="font-mono text-[10px] text-ink font-semibold whitespace-nowrap">LIGHT #65</span>
+                        <span class="w-px flex-1 bg-ink mt-1"></span>
                         <span class="font-mono text-[9px] text-ink-muted mt-1">20%</span>
                     </div>
 
-                    <!-- Medium #54 => 62% -->
-                    <div class="absolute top-0 bottom-0 flex flex-col items-center pointer-events-none" style="left:62%; transform:translateX(-50%);">
-                        <span class="font-mono text-[10px] text-ink font-medium whitespace-nowrap">MED #54</span>
-                        <span class="w-px flex-1 bg-ink/80 mt-1"></span>
-                        <span class="font-mono text-[9px] text-ink-muted mt-1">50%</span>
-                    </div>
-
-                    <!-- 綜合平均標線 Agtron #52 => 66% (陶褐粗線) -->
+                    <!-- #52 => ((85-52)/50)*100 = 66% -->
                     <div class="absolute top-0 bottom-0 flex flex-col items-center pointer-events-none z-10" style="left:66%; transform:translateX(-50%);">
-                        <span class="font-mono text-[10px] bg-terracotta text-paper px-1.5 py-0.5 font-semibold whitespace-nowrap">AVG #52</span>
+                        <span class="font-mono text-[10px] bg-terracotta text-paper px-1.5 py-0.5 font-semibold whitespace-nowrap">MED / AVG #52</span>
                         <span class="w-0.5 flex-1 bg-terracotta"></span>
-                        <span class="font-mono text-[9px] text-terracotta font-semibold mt-1">FINAL</span>
+                        <span class="font-mono text-[9px] text-terracotta font-semibold mt-1">50%</span>
                     </div>
 
-                    <!-- Dark #40 => 90% -->
+                    <!-- #40 => ((85-40)/50)*100 = 90% -->
                     <div class="absolute top-0 bottom-0 flex flex-col items-center pointer-events-none" style="left:90%; transform:translateX(-50%);">
-                        <span class="font-mono text-[10px] text-ink font-medium whitespace-nowrap">DARK #40</span>
-                        <span class="w-px flex-1 bg-ink/80 mt-1"></span>
+                        <span class="font-mono text-[10px] text-roast font-semibold whitespace-nowrap">DARK #40</span>
+                        <span class="w-px flex-1 bg-roast mt-1"></span>
                         <span class="font-mono text-[9px] text-ink-muted mt-1">30%</span>
                     </div>
                 </div>
 
-                <!-- 刻度底部數字 -->
-                <div class="flex justify-between font-mono text-[11px] text-ink-muted border-t border-rule pt-3">
+                <div class="flex justify-between font-mono text-[10.5px] text-ink-muted border-t border-rule pt-3">
                     <span>#85 (極淺)</span>
                     <span>#75</span>
                     <span>#65</span>
@@ -436,12 +371,12 @@
             </div>
         </section>
 
-        <!-- 6. 4 種沖煮方式參數切換器 -->
-        <section class="py-10 sm:py-14 border-b border-rule">
+        <!-- 5. 4 種沖煮方式參數切換器 -->
+        <section class="py-10 sm:py-16 border-b border-rule">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                 <div>
                     <div class="font-mono text-[11px] tracking-[0.18em] text-terracotta uppercase mb-2">
-                        04 · BREWING PARAMETERS
+                        03 · BREWING PARAMETERS
                     </div>
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
                         推薦沖煮方式參數
@@ -450,23 +385,21 @@
                 <p class="font-mono text-[11px] text-ink-muted">OPTIMIZED FOR D50 = 500 µm</p>
             </div>
 
-            <!-- Tabs -->
             <div id="brewTabs" class="flex flex-wrap border-t border-l border-r border-ink">
                 <button data-brew="espresso" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-r border-ink bg-ink text-paper">
                     義式濃縮 (Espresso)
                 </button>
-                <button data-brew="phin" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-r border-ink bg-paper text-ink-muted hover:text-ink">
-                    越南濾壺 (Phin)
-                </button>
                 <button data-brew="moka" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-r border-ink bg-paper text-ink-muted hover:text-ink">
                     摩卡壺 (Moka Pot)
                 </button>
-                <button data-brew="immersion" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-ink bg-paper text-ink-muted hover:text-ink">
-                    浸泡 / 冷萃 (Immersion)
+                <button data-brew="phin" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-r border-ink bg-paper text-ink-muted hover:text-ink">
+                    越南滴濾壺 (Phin Filter)
+                </button>
+                <button data-brew="pour-immersion" class="brew-tab flex-1 min-w-[140px] px-4 py-3.5 text-xs sm:text-sm font-medium border-b border-ink bg-paper text-ink-muted hover:text-ink">
+                    手沖 / 浸泡式
                 </button>
             </div>
 
-            <!-- 參數明細面板 -->
             <div class="border-l border-r border-b border-ink bg-paper">
                 <div class="grid grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-rule border-b border-rule">
                     <div class="p-5">
@@ -474,7 +407,7 @@
                         <div id="brewDose" class="font-mono text-lg sm:text-xl font-semibold text-ink">18 g</div>
                     </div>
                     <div class="p-5">
-                        <div class="font-mono text-[10px] text-ink-muted uppercase mb-1">Water / Yield · 水量</div>
+                        <div class="font-mono text-[10px] text-ink-muted uppercase mb-1">Yield / Water · 水量</div>
                         <div id="brewWater" class="font-mono text-lg sm:text-xl font-semibold text-terracotta">36 g 濃縮液</div>
                     </div>
                     <div class="p-5">
@@ -497,108 +430,79 @@
             </div>
         </section>
 
-        <!-- 7. 可預覽與列印的 70×100mm B2B 品質規格標籤卡 -->
-        <section class="py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div class="lg:col-span-6 space-y-5">
-                <div class="font-mono text-[11px] tracking-[0.18em] text-terracotta uppercase">
-                    05 · B2B QC LABEL PREVIEW
-                </div>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
-                    品質規格標籤卡（70 × 100 mm）
-                </h2>
-                <p class="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-                    右側為專為商業通道與咖啡廳夥伴設計的 <span class="font-mono text-ink">viebucks_robusta_3roast_70x100mm</span> 標準規格卡。點擊下方按鈕即可獨立列印此 70×100mm 尺寸之標籤卡。
-                </p>
-                <div class="pt-2 flex flex-wrap items-center gap-4">
-                    <button onclick="window.print()" class="font-mono text-xs tracking-widest uppercase px-6 py-3.5 border border-ink bg-ink text-paper hover:bg-terracotta hover:border-terracotta transition cursor-pointer">
-                        列印此規格卡
-                    </button>
-                    <span class="font-mono text-[11px] text-ink-muted">PRINT-READY · 70 × 100 mm</span>
-                </div>
-            </div>
-
-            <!-- 70x100mm 卡片本體 (列印目標) -->
-            <div class="lg:col-span-6 flex justify-center lg:justify-end">
-                <div id="printableLabelCard" class="spec-label-card p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-start justify-between border-b border-ink pb-2.5 mb-3">
-                            <div>
-                                <div class="font-mono text-[8.5px] tracking-[0.18em] text-ink-muted uppercase">PHOENIX · VIEBUCKS</div>
-                                <div class="font-serif text-lg font-bold text-ink leading-tight mt-0.5">Robusta S16</div>
-                                <div class="font-mono text-[9px] text-terracotta">3-ROAST BLEND</div>
+        <!-- 6. 04 · BRAND STORY / 品牌故事（Phoenix） -->
+        <section class="py-12 sm:py-16">
+            <div class="border-t border-b border-ink py-10 sm:py-14">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                    <!-- 左欄：標題與三階段垂直時間軸 -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div>
+                            <div class="font-mono text-[11px] tracking-[0.18em] text-terracotta uppercase mb-2.5">
+                                04 · BRAND STORY
                             </div>
-                            <span class="font-mono text-[8.5px] border border-terracotta text-terracotta px-1.5 py-0.5">QC PASS</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink leading-tight">
+                                Phoenix 品牌故事
+                            </h2>
+                            <p class="font-display italic text-lg text-ink-muted mt-2">
+                                跨越台越的純粹執著 · From Origin to Cup
+                            </p>
                         </div>
 
-                        <dl class="divide-y divide-rule text-[10.5px] font-mono">
-                            <div class="py-1.5 flex justify-between gap-2">
-                                <dt class="text-ink-muted">ORIGIN</dt>
-                                <dd class="text-ink font-medium text-right">Tây Nguyên, VN</dd>
+                        <!-- 3-Stage Vertical Timeline -->
+                        <div class="border-l border-ink pl-6 space-y-6">
+                            <div class="relative">
+                                <span class="w-2.5 h-2.5 bg-terracotta border border-ink absolute -left-[29px] top-1.5"></span>
+                                <div class="font-mono text-[10px] tracking-[0.15em] text-terracotta uppercase mb-1">STAGE 01</div>
+                                <h3 class="font-serif text-base font-bold text-ink">跨海相遇 · 台灣與越南</h3>
+                                <p class="text-xs text-ink-muted mt-1 leading-relaxed">台灣創辦人遠赴越南創業，與越南妻子相遇成家，將兩地文化與對咖啡的熱愛融為一體。</p>
                             </div>
-                            <div class="py-1.5 flex justify-between gap-2">
-                                <dt class="text-ink-muted">PROCESS</dt>
-                                <dd class="text-ink font-medium">Natural 日曬</dd>
+                            <div class="relative">
+                                <span class="w-2.5 h-2.5 bg-paper border border-ink absolute -left-[29px] top-1.5"></span>
+                                <div class="font-mono text-[10px] tracking-[0.15em] text-ink-muted uppercase mb-1">STAGE 02</div>
+                                <h3 class="font-serif text-base font-bold text-ink">產地嚴選 · 越南高地與世界生豆</h3>
+                                <p class="text-xs text-ink-muted mt-1 leading-relaxed">親自深入越南西原與林同高地精選好豆，並同步進口世界各國特色精品生豆。</p>
                             </div>
-                            <div class="py-1.5 flex justify-between gap-2">
-                                <dt class="text-ink-muted">RATIO</dt>
-                                <dd class="text-ink font-medium text-right">20% L / 50% M / 30% D</dd>
+                            <div class="relative">
+                                <span class="w-2.5 h-2.5 bg-ink border border-ink absolute -left-[29px] top-1.5"></span>
+                                <div class="font-mono text-[10px] tracking-[0.15em] text-ink-muted uppercase mb-1">STAGE 03</div>
+                                <h3 class="font-serif text-base font-bold text-ink">自家烘焙 · Viebucks 純天然工藝</h3>
+                                <p class="text-xs text-ink-muted mt-1 leading-relaxed">全程自家烘焙與充氮包裝，堅持 100% 純天然零人工香精，呈現真實乾淨的風土。</p>
                             </div>
-                            <div class="py-1.5 flex justify-between gap-2">
-                                <dt class="text-ink-muted">AVG ROAST</dt>
-                                <dd class="text-terracotta font-semibold">Agtron #52</dd>
-                            </div>
-                            <div class="py-1.5 flex justify-between gap-2">
-                                <dt class="text-ink-muted">GRIND D50</dt>
-                                <dd class="text-ink font-medium">500 µm</dd>
-                            </div>
-                            <div class="py-1.5 flex justify-between gap-2">
-                                <dt class="text-ink-muted">PACK O₂</dt>
-                                <dd class="text-ink font-medium">≤ 1.5% (N₂)</dd>
-                            </div>
-                        </dl>
-
-                        <!-- 三色比例細條 -->
-                        <div class="mt-3 w-full h-2 flex border border-ink">
-                            <div style="width:20%; background:#A67E58;"></div>
-                            <div class="border-l border-r border-ink" style="width:50%; background:#6D452A;"></div>
-                            <div style="width:30%; background:#2E1C11;"></div>
                         </div>
                     </div>
 
-                    <div class="pt-3 border-t border-ink flex items-end justify-between">
-                        <div class="font-mono text-[8px] text-ink-muted leading-tight">
-                            100% NATURAL<br>NO ADDITIVES
+                    <!-- 右欄：品牌故事內文 -->
+                    <div class="lg:col-span-7 lg:border-l lg:border-rule lg:pl-12 space-y-5 text-sm sm:text-[15.5px] leading-[1.9] text-ink-muted">
+                        <p class="font-serif text-lg sm:text-xl text-ink leading-relaxed font-semibold">
+                            這是一段關於跨海創業、成家立業，以及用一杯誠實的好咖啡連結台灣與越南的真實故事。
+                        </p>
+                        <p>
+                            <strong class="text-ink font-medium">Phoenix</strong> 的起點，源自一位來到越南開創事業的台灣創辦人。在異鄉打拚的歲月裡，他遇見了生命中最重要的伴侶——一位同樣對生活與品質懷抱熱忱的越南女性。兩人相知相惜、結婚生子，在越南這片土地落地生根，也因為彼此對咖啡難以割捨的熱愛，攜手開啟了屬於兩人的咖啡事業。
+                        </p>
+                        <p>
+                            他們深信，專業來自對每一個細節毫不妥協的執著。夫妻倆將<strong class="text-ink font-medium">台灣職人的精準與純淨標準</strong>，結合<strong class="text-ink font-medium">越南深厚的產地資源</strong>——不僅親自走進越南高地精選每一批優質生豆，更積極進口世界各地的精品咖啡豆，為每一杯風味建立豐富且穩定的基礎。
+                        </p>
+                        <p>
+                            從生豆篩選、杯測校正，到交由自家烘焙廠商 <strong class="text-ink font-medium">Viebucks</strong> 執行精準曲線烘焙與獨立包裝，我們始終堅持 <strong class="text-terracotta font-medium">100% 純天然、零人工香精添加</strong>，只為了將咖啡豆最真實、最乾淨的香氣與層次，誠實地呈現在您的杯中。
+                        </p>
+                        <div class="pt-4 border-t border-rule flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink">
+                            <span>BRAND: PHOENIX</span>
+                            <span class="text-ink-muted">·</span>
+                            <span>IN-HOUSE ROASTER: VIEBUCKS</span>
+                            <span class="text-ink-muted">·</span>
+                            <span class="text-terracotta">100% PURE &amp; NATURAL</span>
                         </div>
-                        <!-- 簡易條碼裝飾線 -->
-                        <svg viewBox="0 0 80 20" class="w-20 h-5" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="0" y="0" width="2" height="20" fill="#1C1917"/>
-                            <rect x="4" y="0" width="1" height="20" fill="#1C1917"/>
-                            <rect x="8" y="0" width="3" height="20" fill="#1C1917"/>
-                            <rect x="13" y="0" width="1" height="20" fill="#1C1917"/>
-                            <rect x="17" y="0" width="2" height="20" fill="#1C1917"/>
-                            <rect x="22" y="0" width="4" height="20" fill="#1C1917"/>
-                            <rect x="29" y="0" width="1" height="20" fill="#1C1917"/>
-                            <rect x="33" y="0" width="2" height="20" fill="#1C1917"/>
-                            <rect x="38" y="0" width="3" height="20" fill="#1C1917"/>
-                            <rect x="44" y="0" width="1" height="20" fill="#1C1917"/>
-                            <rect x="48" y="0" width="2" height="20" fill="#1C1917"/>
-                            <rect x="53" y="0" width="4" height="20" fill="#1C1917"/>
-                            <rect x="60" y="0" width="1" height="20" fill="#1C1917"/>
-                            <rect x="64" y="0" width="2" height="20" fill="#1C1917"/>
-                            <rect x="69" y="0" width="3" height="20" fill="#1C1917"/>
-                            <rect x="75" y="0" width="2" height="20" fill="#1C1917"/>
-                        </svg>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- 8. 頁尾 (Footer) -->
-    <footer class="border-t border-ink mt-6">
+    <!-- 7. 頁尾 (Footer) -->
+    <footer class="border-t border-ink">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
-            <span class="text-ink font-medium">Viebucks Coffee Roasters · Ho Chi Minh City &amp; Binh Duong, Vietnam</span>
-            <span>© 2026 PHOENIX · 100% Pure Robusta S16 · Zero Artificial Flavorings</span>
+            <span class="text-ink font-medium">品牌：Phoenix · 烘焙廠商：Viebucks</span>
+            <span>Robusta S16 · 3-Roast Blend · Tây Nguyên, Vietnam</span>
         </div>
     </footer>
 
@@ -606,44 +510,44 @@
         /* =========================================================
            1. 互動式三烘焙度配比拆解器與 5 軸風味雷達圖 (SVG)
         ========================================================= */
-        const axesLabels = ['果香與酸質', '甜感焦糖', '厚實醇度', 'Crema 油脂', '可可尾韻'];
+        const axesLabels = ['酸質', '醇厚', '甜感', '油脂', '苦韻'];
 
         const roastProfiles = {
             blend: {
                 badge: 'FULL BLEND · 100%',
                 agtron: 'AVG Agtron #52',
-                heading: '綜合三烘焙度拼配',
-                desc: '結合淺焙的前調果香、中焙的核心堅果甜感，以及深焙的厚實油脂與可可尾韻。在濃縮萃取與越南濾壺中皆能展現極具立體感的平衡度。',
-                share: '20% Light / 50% Medium / 30% Dark',
-                keywords: ['立體層次 Balanced', '烤堅果 Toasted Nut', '焦糖甜感 Caramel', '黑可可 Dark Cocoa'],
-                scores: [3.3, 4.3, 4.6, 4.5, 4.4]
+                heading: '綜合拼配 (Blend)',
+                desc: '融合淺焙 20% 的明亮果香、中焙 50% 的焦糖堅果核心甜感，以及深焙 30% 的厚實油脂與黑可可尾韻。在濃縮萃取與越南滴濾壺中皆展現極具立體感的平衡度。',
+                share: '淺焙 20% / 中焙 50% / 深焙 30%',
+                keywords: ['立體平衡 Balanced', '烤堅果 Toasted Nut', '焦糖甜感 Caramel', '黑可可 Dark Cocoa'],
+                scores: [2.4, 4.6, 4.2, 4.5, 4.1]
             },
             light: {
                 badge: 'COMPONENT 01 · 20%',
                 agtron: 'Agtron #65',
-                heading: 'Light 20%（淺焙提亮）',
-                desc: '在西原產區天然日曬 Robusta 中保留珍貴的成熟熱帶果香與明亮微酸，為整體厚實的配方注入清新呼吸感與豐富前段香氣。',
+                heading: '淺焙 20%（前調提亮）',
+                desc: '保留西原高原日曬／蜜處理 Robusta 難得的成熟果香與明亮微酸，為整體厚實的配方注入清新前段香氣與乾淨度。',
                 share: '佔整體配方 20%',
                 keywords: ['成熟果香 Fruity', '明亮微酸 Bright', '前調香氣 Top Note'],
-                scores: [4.6, 3.8, 3.0, 2.8, 2.9]
+                scores: [4.1, 3.0, 3.8, 2.8, 2.2]
             },
             medium: {
                 badge: 'COMPONENT 02 · 50%',
-                agtron: 'Agtron #54',
-                heading: 'Medium 50%（中焙核心）',
-                desc: '配方中佔比最高的靈魂骨幹。透過精準梅納反應轉化，釋放出烤焙堅果、花生與溫潤焦糖甜感，完美銜接淺焙果香與深焙苦甜。',
+                agtron: 'Agtron #52',
+                heading: '中焙 50%（甜感骨幹）',
+                desc: '配方佔比最高的核心角色。透過精準梅納反應轉化，釋放出烤堅果、焦糖與溫潤穀物甜感，完美銜接淺焙與深焙的風味斷層。',
                 share: '佔整體配方 50%',
                 keywords: ['核心甜感 Core Sweet', '烤堅果 Nutty', '焦糖圓潤 Caramel'],
-                scores: [3.2, 4.7, 4.3, 4.1, 4.0]
+                scores: [2.5, 4.3, 4.7, 4.1, 3.6]
             },
             dark: {
                 badge: 'COMPONENT 03 · 30%',
                 agtron: 'Agtron #40',
-                heading: 'Dark 30%（深焙支撐）',
-                desc: '賦予杯體沉穩的重量感、如天鵝絨般的豐厚 Crema 油脂，以及鮮明的黑巧克力、可可與淡淡煙燻尾韻，搭配煉乳或鮮奶表現絕佳。',
+                heading: '深焙 30%（油脂與醇度）',
+                desc: '賦予杯體沉穩的重量感、如絲絨般豐厚的 Crema 油脂，以及鮮明的黑巧克力與可可餘韻，搭配鮮奶或煉乳表現極為出色。',
                 share: '佔整體配方 30%',
                 keywords: ['厚實醇度 Heavy Body', '豐厚油脂 Crema', '黑巧克力 Dark Choc'],
-                scores: [1.8, 3.4, 5.0, 5.0, 4.9]
+                scores: [1.3, 5.0, 3.2, 5.0, 4.9]
             }
         };
 
@@ -658,29 +562,25 @@
             }
 
             let html = '';
-            // 五邊形網格
             for (let lv = 1; lv <= 5; lv++) {
                 const pts = axesLabels.map((_, i) => pt(i, (maxR / 5) * lv).join(',')).join(' ');
                 html += `<polygon points="${pts}" stroke="${lv === 5 ? '#1C1917' : '#D5CEC2'}" stroke-width="${lv === 5 ? '1.1' : '0.8'}" fill="none"/>`;
             }
 
-            // 放射軸線與標籤
             const activeScores = roastProfiles[activeKey].scores;
             axesLabels.forEach((lbl, i) => {
                 const [x, y] = pt(i, maxR);
-                const [lx, ly] = pt(i, maxR + 25);
+                const [lx, ly] = pt(i, maxR + 24);
                 html += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#D5CEC2" stroke-width="0.8"/>`;
-                html += `<text x="${lx}" y="${ly - 2}" text-anchor="middle" font-family="Noto Serif TC" font-size="11" font-weight="600" fill="#1C1917">${lbl}</text>`;
+                html += `<text x="${lx}" y="${ly - 2}" text-anchor="middle" font-family="Noto Serif TC" font-size="11.5" font-weight="600" fill="#1C1917">${lbl}</text>`;
                 html += `<text x="${lx}" y="${ly + 11}" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#8C4A2F">${activeScores[i].toFixed(1)}</text>`;
             });
 
-            // 參考線：綜合平均 #52 (虛線)
-            const blendPts = roastProfiles.blend.scores.map((s, i) => pt(i, (maxR / 5) * s).join(',')).join(' ');
             if (activeKey !== 'blend') {
+                const blendPts = roastProfiles.blend.scores.map((s, i) => pt(i, (maxR / 5) * s).join(',')).join(' ');
                 html += `<polygon points="${blendPts}" fill="none" stroke="#1C1917" stroke-width="1.1" stroke-dasharray="4 3"/>`;
             }
 
-            // 當前選擇多邊形
             const actPts = activeScores.map((s, i) => pt(i, (maxR / 5) * s).join(',')).join(' ');
             html += `<polygon points="${actPts}" fill="#8C4A2F" fill-opacity="0.18" stroke="#8C4A2F" stroke-width="1.9"/>`;
 
@@ -705,15 +605,10 @@
                 `<span class="border border-rule px-2.5 py-1 text-ink">${k}</span>`
             ).join('');
 
-            // 視覺高亮對應比例條
-            const bL = document.getElementById('barLight');
-            const bM = document.getElementById('barMedium');
-            const bD = document.getElementById('barDark');
-            bL.style.opacity = (key === 'blend' || key === 'light') ? '1' : '0.25';
-            bM.style.opacity = (key === 'blend' || key === 'medium') ? '1' : '0.25';
-            bD.style.opacity = (key === 'blend' || key === 'dark') ? '1' : '0.25';
+            document.getElementById('barLight').style.opacity = (key === 'blend' || key === 'light') ? '1' : '0.25';
+            document.getElementById('barMedium').style.opacity = (key === 'blend' || key === 'medium') ? '1' : '0.25';
+            document.getElementById('barDark').style.opacity = (key === 'blend' || key === 'dark') ? '1' : '0.25';
 
-            // 切換按鈕樣式
             document.querySelectorAll('.roast-btn').forEach(btn => {
                 if (btn.dataset.roast === key) {
                     btn.classList.remove('bg-paper', 'text-ink-muted');
@@ -733,19 +628,19 @@
         const brewData = {
             espresso: {
                 dose: '18 g', water: '36 g 濃縮液', temp: '92°C', grind: '260 µm (義式細)', time: '26–30 s',
-                tip: '建議於 9 bar 穩定萃取。前 5 秒即可見濃密金黃虎斑 Crema 流出，黑巧克力與堅果甜感極為飽滿，單飲或製作成拿鐵皆表現出色。'
-            },
-            phin: {
-                dose: '20 g', water: '100 ml 熱水', temp: '92–94°C', grind: '500 µm (基準)', time: '04:00–05:00',
-                tip: '先注入 20ml 熱水悶蒸 30 秒，再補滿至 100ml。搭配煉乳（Cà Phê Sữa Đá）可將 30% 深焙的厚重醇度發揮得淋漓盡致。'
+                tip: '建議於 9 bar 穩定萃取。濃密金黃虎斑 Crema 搭配黑巧克力與烤堅果甜感，單飲或製作成拿鐵皆極具辨識度。'
             },
             moka: {
                 dose: '18 g', water: '下壺洩壓閥下', temp: '溫水 ~70°C 起煮', grind: '420 µm (細研磨)', time: '03:30–04:30',
-                tip: '粉槽填平不壓緊。以中小火加熱至咖啡液湧出轉淡黃色泡沫時立即離火，能保留最佳的焦糖香氣與圓潤厚實感。'
+                tip: '粉槽填平不壓緊。以中小火加熱至咖啡液轉為淡金黃泡沫即刻離火，能保留最佳的焦糖香氣與圓潤厚實感。'
             },
-            immersion: {
-                dose: '25 g', water: '250 ml 冷水', temp: '4°C 冷藏', grind: '850 µm (粗研磨)', time: '12 小時',
-                tip: '低溫慢萃大幅凸顯 20% 淺焙的日曬果香與 50% 中焙的堅果甘甜，過濾後直接加冰塊稀釋，口感滑順低苦澀。'
+            phin: {
+                dose: '20 g', water: '100 ml 熱水', temp: '92–94°C', grind: '500 µm (基準)', time: '04:00–05:00',
+                tip: '先注入 20ml 熱水悶蒸 30 秒，再補滿至 100ml。搭配煉乳（Cà Phê Sữa Đá）可將 30% 深焙的醇厚體感發揮得淋漓盡致。'
+            },
+            'pour-immersion': {
+                dose: '16 g', water: '240 ml 熱水', temp: '88–90°C', grind: '680 µm (中研磨)', time: '02:30–03:30',
+                tip: '略降溫水溫可柔化深焙苦韻，讓 20% 淺焙的日曬果香與 50% 中焙的堅果甘甜清晰呈現，尾韻乾淨圓潤。'
             }
         };
 
